@@ -53,3 +53,32 @@ if '--legacy' not in sys.argv:
         for day in parts[0]:
             assert day in yoy and math.isclose(sum(p[day] for p in parts),yoy[day],abs_tol=1e-8), (side,day)
     print('GDP quarterly dates and contribution reconciliation validated.')
+
+# BRSA: compare all three daily series against the persisted source CSV.
+if '--legacy' not in sys.argv:
+    import csv
+    history = Path(__file__).resolve().parents[1] / 'inputs/bddk_USD.csv'
+    deposits = {}
+    with history.open(encoding='utf-8-sig', newline='') as f:
+        for row in csv.DictReader(f):
+            if row['Bolum'] != 'PASİFLER' or row['Kalem'] not in ('Vadeli Mevduat', 'Vadesiz Mevduat'):
+                continue
+            day = dt.datetime.strptime(row['Tarih'], '%d/%m/%Y').date().isoformat()
+            parts = deposits.setdefault(day, {})
+            assert row['Kalem'] not in parts, (day, 'Duplicate deposit row')
+            parts[row['Kalem']] = (float(row['YP']), float(row['TOPLAM']))
+    ids = ['FX_TIME_DEPOSITS', 'FX_DEMAND_DEPOSITS', 'DEPOSIT_DOLLARIZATION']
+    actual = []
+    for id in ids:
+        s = j['series']['TR_'+id]
+        assert s['frecuencia'] == 'Diaria', id
+        assert s['unidad'] == ('%' if id == ids[-1] else 'USD bn'), id
+        actual.append(dict(s['observaciones']))
+        assert set(actual[-1]) == set(deposits), id
+    for day, parts in deposits.items():
+        a, b = parts['Vadeli Mevduat'], parts['Vadesiz Mevduat']
+        expected = [a[0]/1000, b[0]/1000, 100*(a[0]+b[0])/(a[1]+b[1])]
+        assert 0 <= expected[-1] <= 100, day
+        for values, v in zip(actual, expected):
+            assert math.isclose(values[day], v, rel_tol=1e-10, abs_tol=1e-10), day
+    print(f'BRSA deposits and dollarization validated: {len(deposits)} dates.')
