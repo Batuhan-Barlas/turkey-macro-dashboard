@@ -8,7 +8,9 @@ required = {'titulo_serie','subtitulo_descripcion','transformacion_y_calculo','f
 core = {'COMMERCIAL','CONSUMER','GPL','AUTO','MORTGAGE','DEPOSIT','FUNDING','REPO','COMM_SPREAD','CONS_SPREAD','CPI_HEADLINE','CPI_CORE_B','CPI_CORE_C','CPI_GOODS','CPI_SERVICES'} | {x+s for x in ('BOP_CAD','BOP_FIN','BOP_NEO','BOP_RES','TRADE_EXPORT','TRADE_IMPORT','TRADE_BALANCE') for s in ('','_12M')}
 core |= {'TREND_'+x for x in ('CPI','CORE_B','CORE_C','GOODS','SERVICES')}
 if '--legacy' not in sys.argv:
-    core |= {'LOWER_BAND', 'UPPER_BAND'}
+    core |= {'LOWER_BAND', 'UPPER_BAND',
+             'LABOUR_FORCE_PARTICIPATION_RATE','EMPLOYMENT_RATE','UNEMPLOYMENT_RATE',
+             'TOTAL_UNDERUTILIZATION_RATE','POTENTIAL_LF_AND_UNEMPLOYMENT'}
 assert {'TR_'+x for x in core} <= j['series'].keys(), 'Missing mandatory source series'
 for k,s in j['series'].items():
     assert re.fullmatch(r'[A-Za-z0-9_-]+',k) and required<=s.keys(),k
@@ -20,6 +22,11 @@ for k,s in j['series'].items():
         assert type(v) in (float,int) and math.isfinite(v),k
         if s['frecuencia'] in ('M','Mensual'): assert d.day==1,k
         dates.append(d)
+    if k in {'TR_LABOUR_FORCE_PARTICIPATION_RATE','TR_EMPLOYMENT_RATE',
+             'TR_UNEMPLOYMENT_RATE','TR_TOTAL_UNDERUTILIZATION_RATE',
+             'TR_POTENTIAL_LF_AND_UNEMPLOYMENT'}:
+        assert s['frecuencia'] == 'Mensual' and s['unidad'] == '%', k
+        assert all(0 <= v <= 100 for _,v in obs), k
     assert dates==sorted(set(dates)),k
 print(f'Validated {len(j["series"])} series; no empty or duplicate observations.')
 # Corridor is mandatory for new builds; legacy snapshots may omit both bands.
