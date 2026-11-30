@@ -210,6 +210,8 @@ for(nm in c(names(trade),'TRADE_BALANCE')) {
   add(nm,t$date,x/1e6,nm,'EXTERNAL_TRADE','Mensual','USD bn',src,'Shiny scaling: assumed USD thousand divided by 1e6; balance exports minus imports')
   add(paste0(nm,'_12M'),t$date,roll(x,12,sum)/1e6,paste(nm,'12-month sum'),'EXTERNAL_TRADE','Mensual','USD bn',src,'Trailing 12-month sum; divide by 1e6')
 }
+source('R/bddk_deposits.R', encoding='UTF-8')
+update_bddk_deposits()
 # GDP module runs before atomic snapshot export.
 source('R/national_accounts.R', encoding='UTF-8')
 update_gdp()
@@ -217,5 +219,5 @@ update_gdp()
 # No existing internal/example snapshot is copied automatically.
 path <- 'site/drive_ingestion/snapshots/turkey.json'
 dir.create(dirname(path),recursive=TRUE,showWarnings=FALSE)
-jsonlite::write_json(list(origen=list(name='R EVDS and TurkStat pipeline',updated_at=format(Sys.time(),tz='UTC',usetz=TRUE)),series=series),paste0(path,'.tmp'),auto_unbox=TRUE,digits=NA,pretty=FALSE,na='null')
+jsonlite::write_json(list(origen=list(name='R EVDS, TurkStat and BRSA pipeline',updated_at=format(Sys.time(),tz='UTC',usetz=TRUE)),series=series),paste0(path,'.tmp'),auto_unbox=TRUE,digits=NA,pretty=FALSE,na='null')
 stopifnot(file.rename(paste0(path,'.tmp'),path)); message(length(series),' series exported.')
