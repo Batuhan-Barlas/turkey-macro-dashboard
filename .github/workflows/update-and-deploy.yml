@@ -55,6 +55,12 @@ jobs:
             any::zoo
             any::R6
             any::httr
+            any::dplyr
+            any::tidyr
+            any::purrr
+            any::stringr
+            any::xml2
+            any::readsdmx
             any::readxl
             any::openxlsx
             any::rvest
@@ -64,7 +70,8 @@ jobs:
         run: |
           Rscript -e '
             pkgs <- c("CBRT", "jsonlite", "zoo", "R6",
-                      "httr", "readxl", "openxlsx", "rvest")
+                      "httr", "dplyr", "tidyr", "purrr", "stringr",
+                      "xml2", "readsdmx", "readxl", "openxlsx", "rvest")
             missing <- pkgs[!vapply(
               pkgs, requireNamespace,
               logical(1), quietly = TRUE
@@ -88,6 +95,7 @@ jobs:
       - name: Update EVDS and TurkStat data
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+          TUIK_API_KEY: ${{ secrets.TUIK_API_KEY }}
         run: Rscript R/update_data.R
 
       - name: Validate snapshot
