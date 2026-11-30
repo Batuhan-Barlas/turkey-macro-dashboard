@@ -194,6 +194,26 @@ for(nm in names(cpi)) { x <- c[[nm]]; add(nm,c$date,100*(x-lag_n(x,12))/lag_n(x,
   stopifnot(!anyNA(a$date),!anyDuplicated(a$date)); a <- merge(data.frame(date=seq(min(a$date),max(a$date),by='month')),a,by='date',all.x=TRUE,sort=TRUE)
   for(nm in cols){x<-a[[nm]]; add(paste0('TREND_',toupper(nm)),a$date,roll(100*(x-lag_n(x,1))/lag_n(x,1),3,mean),paste(nm,'trend'),'INFLATION','Mensual','% m/m','TurkStat (official SA index levels)','Trailing 3-month arithmetic mean of SA month-on-month rates; not annualised')}
 }
+# Monthly labour force indicators from TurkStat SDMX.
+source('R/labour_market.R', encoding='UTF-8')
+labour <- fetch_tuik_labour()
+labour_labels <- c(
+  LABOUR_FORCE_PARTICIPATION_RATE='Labour force participation rate',
+  EMPLOYMENT_RATE='Employment rate',
+  UNEMPLOYMENT_RATE='Unemployment rate',
+  TOTAL_UNDERUTILIZATION_RATE='Total labour underutilization rate',
+  POTENTIAL_LF_AND_UNEMPLOYMENT='Potential labour force and unemployment'
+)
+for (nm in names(labour_labels)[1:3]) {
+  add(nm, labour$basic$date, labour$basic[[nm]], labour_labels[[nm]],
+      'LABOUR_MARKET', 'Mensual', '%', 'TurkStat Labour Force Statistics (SDMX)',
+      'Monthly rate for population aged 15+; total, using the specified seasonal adjustment selection')
+}
+for (nm in names(labour_labels)[4:5]) {
+  add(nm, labour$supplementary$date, labour$supplementary[[nm]], labour_labels[[nm]],
+      'LABOUR_MARKET', 'Mensual', '%', 'TurkStat Labour Force Statistics (SDMX)',
+      'Monthly supplementary labour market rate for population aged 15+; total, using the specified seasonal adjustment selection')
+}
 # BOP sign convention follows Shiny exactly; source values assumed USD million (verify).
 bop <- c(BOP_CAD='TP.ODANA6.Q01',BOP_FIN='TP.ODANA6.Q13',BOP_NEO='TP.ODANA6.Q31',BOP_RES='TP.ODANA6.Q33')
 b <- fetch(bop,'01-01-1992',5,'balance of payments')
