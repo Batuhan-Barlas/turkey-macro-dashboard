@@ -16,9 +16,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install BRSA dependencies
+        run: python -m pip install requests beautifulsoup4
+      - name: Update BRSA daily bulletin
+        run: |
+          if ! python scripts/update_bddk.py; then
+            echo "::warning::BRSA download failed; using stored history."
+          fi
+      - name: Persist BRSA history
+        run: |
+          if ! git diff --quiet -- inputs/bddk_USD.csv; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add inputs/bddk_USD.csv
+            git commit -m "Update BRSA daily bulletin history"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - uses: r-lib/actions/setup-r@v2
         with:
