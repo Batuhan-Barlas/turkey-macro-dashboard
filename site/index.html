@@ -109,6 +109,31 @@ td.src{font-size:12px;color:var(--muted);text-align:left}
 td .u{color:var(--faint);font-size:12px;margin-left:4px}
 .tblhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 10px}
 .tblhead:first-child{margin-top:0}
+.reserve-table-scroll{margin-top:8px}
+.reserve-table{min-width:680px;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.reserve-table th:first-child,.reserve-table td:first-child{min-width:300px;text-align:left}
+.reserve-table thead th{background:var(--navy);color:var(--on-navy);border-bottom:0;padding:11px 14px}
+.reserve-table thead th:first-child{border-radius:7px 0 0 0}
+.reserve-table thead th:last-child{border-radius:0 7px 0 0}
+.reserve-table td{padding:8px 14px;border-bottom:1px solid var(--grid)}
+.reserve-table tr.reserve-major td{background:var(--navy);color:#fff;font-weight:600;border-bottom-color:rgba(255,255,255,.18)}
+.reserve-table tr.reserve-subtotal td{background:var(--s3);color:#fff;font-weight:600;border-bottom-color:rgba(255,255,255,.28)}
+.reserve-table tr.reserve-major:not(:first-child) td{border-top:7px solid var(--ground)}
+.reserve-table tr.reserve-major td:first-child,.reserve-table tr.reserve-subtotal td:first-child{border-radius:4px 0 0 4px}
+.reserve-table tr.reserve-major td:last-child,.reserve-table tr.reserve-subtotal td:last-child{border-radius:0 4px 4px 0}
+.reserve-table td.reserve-label{white-space:normal;line-height:1.35}
+.reserve-table td.depth-1{padding-left:30px}.reserve-table td.depth-2{padding-left:48px}
+.reserve-table td.depth-3{padding-left:66px}.reserve-table td.depth-4{padding-left:84px}
+.reserve-tag{display:inline-block;margin-left:7px;color:var(--muted);font:500 10.5px/1.3 var(--mono);letter-spacing:.02em;text-transform:uppercase;vertical-align:1px}
+.reserve-major .reserve-tag,.reserve-subtotal .reserve-tag{color:rgba(255,255,255,.82)}
+.reserve-change{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;min-width:68px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.reserve-change .arrow{font-size:15px;line-height:1}
+.reserve-change.up{color:var(--up)}.reserve-change.down{color:var(--down)}.reserve-change.flat,.reserve-change.missing{color:var(--muted);font-weight:500}
+.reserve-major .reserve-change,.reserve-subtotal .reserve-change{color:#fff}
+.reserve-note{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:8px 0;color:var(--muted);font-size:12px}
+.reserve-note span{display:inline-flex;align-items:center;gap:5px}
+.reserve-note .up{color:var(--up)}.reserve-note .down{color:var(--down)}
+@media(max-width:620px){.reserve-table{min-width:620px}.reserve-table th:first-child,.reserve-table td:first-child{min-width:250px}.reserve-table td.depth-1{padding-left:24px}.reserve-table td.depth-2{padding-left:38px}.reserve-table td.depth-3{padding-left:52px}.reserve-table td.depth-4{padding-left:66px}}
 .note{font-size:13px;color:var(--muted);max-width:75ch}
 .copyok{font-size:12.5px;color:var(--good);margin-left:8px}
 a{color:var(--accent)}
@@ -1340,40 +1365,37 @@ function viewTurkeySources(){
 
 let reserveSelectedDate='';
 const reserveTableRows=[
-  {group:'Reserve assets'},
-  {id:'RES_FOREIGN_ASSETS',label:'Foreign Assets'},
-  {id:'RES_GROSS',label:'Gross Reserves'},
-  {id:'RES_OFFICIAL',label:'Official Reserves'},
-  {id:'RES_FX_HQLA',label:'FX (HQLA)'},
-  {id:'RES_CASH',label:'Cash'},
-  {id:'RES_DEPOSITS',label:'Deposits'},
-  {id:'RES_SECURITIES',label:'Securities'},
-  {id:'RES_GOLD',label:'Gold'},
-  {id:'RES_SDR',label:'SDR'},
-  {id:'RES_NON_INT_GOLD',label:'Non-international Gold (gross less official reserves, residual estimate)'},
-  {id:'RES_LEGAL_CLAIMS',label:'Claims under legal proceedings'},
-  {id:'RES_OTHER_ASSETS',label:'Other Assets'},
-  {group:'Liabilities'},
-  {id:'RES_TOTAL_LIABILITIES',label:'Total Liabilities'},
-  {id:'RES_GROSS_INT_LIABILITIES',label:'Gross International Liabilities'},
-  {id:'RES_RR_CASH',label:'Reserve Requirements - Cash'},
-  {id:'RES_RR_GOLD',label:'Reserve Requirements - Gold'},
-  {id:'RES_DOMESTIC_BANKS',label:'Domestic Banks (Cash, Gold, Collateral)'},
-  {id:'RES_FOREIGN_CITIZENS_LETTERS',label:'Foreign citizens + letters of credit'},
-  {id:'RES_FOREIGN_BANKS',label:'Foreign Banks'},
-  {id:'RES_SDR_LIABILITY',label:'SDR'},
-  {id:'RES_TREASURY_DEPOSITS',label:'Treasury deposits'},
-  {id:'RES_GROSS_TREASURY_DEPOSITS',label:'Gross'},
-  {id:'RES_NEG_SDR',label:'-SDR'},
-  {id:'RES_SDR_DETAIL',label:'SDR'},
-  {group:'Net positions and swaps'},
-  {id:'RES_NET_FX',label:'CBRT Net FX Position'},
-  {id:'RES_NET',label:'Net Reserves'},
-  {id:'RES_SWAPS_LOCAL',label:'Swaps with Local Banks'},
-  {id:'RES_SWAPS_FOREIGN',label:'Swaps with Foreign CBs'},
-  {id:'RES_SWAPS_TOTAL',label:'Total Swaps'},
-  {id:'RES_NET_FX_EX_SWAPS',label:'CBRT Net FX Position (excl swaps)'},
-  {id:'RES_NET_EX_SWAPS',label:'Net Reserves (excl swaps)'}
+  {id:'RES_FOREIGN_ASSETS',label:'Foreign Assets',kind:'major',depth:0},
+  {id:'RES_GROSS',label:'Gross Reserves',kind:'subtotal',depth:1},
+  {id:'RES_OFFICIAL',label:'Official Reserves',kind:'detail',depth:2},
+  {id:'RES_FX_HQLA',label:'FX (HQLA)',kind:'detail',depth:3},
+  {id:'RES_CASH',label:'Cash',kind:'detail',depth:4},
+  {id:'RES_DEPOSITS',label:'Deposits',kind:'detail',depth:4},
+  {id:'RES_SECURITIES',label:'Securities',kind:'detail',depth:4},
+  {id:'RES_GOLD',label:'Gold',kind:'detail',depth:3},
+  {id:'RES_SDR',label:'SDR',kind:'detail',depth:3},
+  {id:'RES_NON_INT_GOLD',label:'Non-international Gold',note:'residual estimate',kind:'detail',depth:3},
+  {id:'RES_LEGAL_CLAIMS',label:'Claims under legal proceedings',kind:'detail',depth:1},
+  {id:'RES_OTHER_ASSETS',label:'Other Assets',kind:'detail',depth:1},
+  {id:'RES_TOTAL_LIABILITIES',label:'Total Liabilities',kind:'major',depth:0},
+  {id:'RES_GROSS_INT_LIABILITIES',label:'Gross International Liabilities',kind:'subtotal',depth:1},
+  {id:'RES_RR_CASH',label:'Reserve Requirements - Cash',kind:'detail',depth:2},
+  {id:'RES_RR_GOLD',label:'Reserve Requirements - Gold',kind:'detail',depth:2},
+  {id:'RES_DOMESTIC_BANKS',label:'Domestic Banks (Cash, Gold, Collateral)',kind:'detail',depth:2},
+  {id:'RES_FOREIGN_CITIZENS_LETTERS',label:'Foreign citizens + letters of credit',kind:'detail',depth:2},
+  {id:'RES_FOREIGN_BANKS',label:'Foreign Banks',kind:'detail',depth:2},
+  {id:'RES_SDR_LIABILITY',label:'SDR',kind:'detail',depth:2},
+  {id:'RES_TREASURY_DEPOSITS',label:'Treasury deposits',kind:'detail',depth:2},
+  {id:'RES_GROSS_TREASURY_DEPOSITS',label:'Gross',kind:'detail',depth:3},
+  {id:'RES_NEG_SDR',label:'-SDR',kind:'detail',depth:3},
+  {id:'RES_SDR_DETAIL',label:'SDR',kind:'detail',depth:3},
+  {id:'RES_NET_FX',label:'CBRT Net FX Position',kind:'major',depth:0},
+  {id:'RES_NET',label:'Net Reserves',kind:'subtotal',depth:1},
+  {id:'RES_SWAPS_LOCAL',label:'Swaps with Local Banks',kind:'detail',depth:1},
+  {id:'RES_SWAPS_FOREIGN',label:'Swaps with Foreign CBs',kind:'detail',depth:1},
+  {id:'RES_SWAPS_TOTAL',label:'Total Swaps',kind:'detail',depth:1},
+  {id:'RES_NET_FX_EX_SWAPS',label:'CBRT Net FX Position (excl swaps)',kind:'major',depth:0},
+  {id:'RES_NET_EX_SWAPS',label:'Net Reserves (excl swaps)',kind:'subtotal',depth:1}
 ];
 function viewTurkeyReserves(){
  const weeklyId=id=>'drive_tr_TR_'+id;
@@ -1387,8 +1409,9 @@ function viewTurkeyReserves(){
   <figure class="fig" style="margin:0"><div><h3>CBRT FX Position (daily)</h3><div class="sub">USD billion · foreign assets, net position and net position excluding swaps</div></div><div class="lg" id="reserve-daily-legend"></div><div class="chart" id="reserve-daily-chart"></div><figcaption class="src">Source: CBRT EVDS; foreign-CB swaps carried forward from the latest workbook observation</figcaption></figure>
  </div>
  <div class="tblhead"><h3>Reserves table</h3><label class="picklab" for="reserve-date">Select date <select id="reserve-date" class="axsel">${dates.map(d=>`<option value="${esc(d)}" ${d===reserveSelectedDate?'selected':''}>${esc(fmtDate(d,'W'))}</option>`).join('')}</select></label></div>
- <p class="note">USD billions. The latest observation is shown beside the selected date; change is latest minus selected. Non-international gold is a residual estimate: gross reserves minus official reserves.</p>
- <div class="tblwrap" id="reserve-table-wrap"></div>
+ <div class="reserve-note" aria-label="Change direction legend"><span><b class="up">↑</b> increase</span><span><b class="down">↓</b> decrease</span><span>Direction only; not a good/bad signal.</span></div>
+ <div class="tblwrap reserve-table-scroll" id="reserve-table-wrap"></div>
+ <p class="note">Non-international gold is estimated as gross reserves minus official reserves; the residual may also reflect differences in definitions or coverage.</p>
  <p class="note">Swap observations after the supplied historical workbook are estimated using refreshed domestic EVDS swap legs and the latest reported foreign-central-bank swap position, carried forward.</p>`;
  bindRange();
  const draw=()=>{
@@ -1404,12 +1427,18 @@ function viewTurkeyReserves(){
    const obs=S()[weeklyId(id)]?.data?.find(o=>o[0]===date);
    return obs&&Number.isFinite(obs[1])?obs[1]:null;
   };
+  const changeCell=change=>{
+   if(change==null)return '<span class="reserve-change missing">–</span>';
+   const rounded=Number(change.toFixed(1));
+   if(rounded===0)return '<span class="reserve-change flat" role="img" aria-label="No material change"><span class="arrow" aria-hidden="true">→</span>0.0</span>';
+   const up=rounded>0, arrow=up?'↑':'↓', direction=up?'Increase':'Decrease';
+   return `<span class="reserve-change ${up?'up':'down'}" role="img" aria-label="${direction} of ${fmtN(Math.abs(rounded),1)} USD billion"><span class="arrow" aria-hidden="true">${arrow}</span>${fmtN(Math.abs(rounded),1)}</span>`;
+  };
   const tableRows=reserveTableRows.map(row=>{
-   if(row.group) return `<tr class="grp"><td colspan="4">${esc(row.group)}</td></tr>`;
    const a=value(row.id,selected), b=value(row.id,latestDate), change=a==null||b==null?null:b-a;
-   return `<tr><td>${esc(row.label)}</td><td>${fmtN(a,1)}</td><td>${fmtN(b,1)}</td><td>${fmtN(change,1)}</td></tr>`;
+   return `<tr class="reserve-row reserve-${row.kind}"><td class="reserve-label depth-${row.depth}">${esc(row.label)}${row.note?`<span class="reserve-tag">${esc(row.note)}</span>`:''}</td><td>${fmtN(a,1)}</td><td>${fmtN(b,1)}</td><td>${changeCell(change)}</td></tr>`;
   }).join('');
-  document.getElementById('reserve-table-wrap').innerHTML=`<table><thead><tr><th scope="col">USD bn</th><th scope="col">${esc(fmtDate(selected,'W'))}</th><th scope="col">Latest · ${esc(fmtDate(latestDate,'W'))}</th><th scope="col">Change</th></tr></thead><tbody>${tableRows}</tbody></table>`;
+  document.getElementById('reserve-table-wrap').innerHTML=`<table class="reserve-table"><thead><tr><th scope="col">USD bn</th><th scope="col">${esc(fmtDate(selected,'W'))}</th><th scope="col">Latest · ${esc(fmtDate(latestDate,'W'))}</th><th scope="col">Change</th></tr></thead><tbody>${tableRows}</tbody></table>`;
   tr(panel);
  };
  panel.querySelector('#reserve-date')?.addEventListener('change',e=>{reserveSelectedDate=e.target.value;draw();});
