@@ -230,6 +230,7 @@ for(nm in c(names(trade),'TRADE_BALANCE')) {
   add(nm,t$date,x/1e6,nm,'EXTERNAL_TRADE','Mensual','USD bn',src,'Shiny scaling: assumed USD thousand divided by 1e6; balance exports minus imports')
   add(paste0(nm,'_12M'),t$date,roll(x,12,sum)/1e6,paste(nm,'12-month sum'),'EXTERNAL_TRADE','Mensual','USD bn',src,'Trailing 12-month sum; divide by 1e6')
 }
+source('R/central_bank_reserves.R', encoding='UTF-8')
 source('R/bddk_deposits.R', encoding='UTF-8')
 update_bddk_deposits()
 # GDP module runs before atomic snapshot export.
