@@ -696,7 +696,7 @@ const FIGS = {
     {t:'Dudosidad por finalidad', sub:'Créditos dudosos sobre el saldo de cada finalidad, %, trimestral', lines:[{id:'dud_prod',name:'Actividades productivas',short:'Empresas',color:'--s1'},{id:'dud_viv',name:'Vivienda',color:'--s2'},{id:'dud_cons',name:'Consumo',color:'--s3'}], endLabels:true},
   ],
 };
-const TABS=IS_TURKEY?[{k:'tr_activity',l:'Activity'},{k:'tr_labour',l:'Labour Market'},{k:'tr_cpi',l:'Inflation'},{k:'tr_trade',l:'External Trade'},{k:'tr_bop',l:'Balance of Payments'},{k:'tr_rates',l:'Banking & Financial Markets'},{k:'explorador',l:'Blackboard'},{k:'tr_sources',l:'Sources & Method'}]:[{k:'resumen',l:'Resumen'},{k:'explorador',l:'Blackboard'},{k:'actividad',l:'Actividad'},{k:'empleo',l:'Empleo'},{k:'precios',l:'Precios'},{k:'vivienda',l:'Vivienda'},{k:'credito',l:'Créditos y depósitos'},{k:'publico',l:'Sector público'},{k:'exterior',l:'Sector exterior'},{k:'previsiones',l:'Previsiones BBVA Research'},{k:'bigdata',l:'Big Data'},{k:'migracion',l:'Análisis de migración'},{k:'tablas',l:'Tablas'},{k:'fuentes',l:'Fuentes y método'}];
+const TABS=IS_TURKEY?[{k:'tr_activity',l:'Activity'},{k:'tr_labour',l:'Labour Market'},{k:'tr_cpi',l:'Inflation'},{k:'tr_trade',l:'External Trade'},{k:'tr_bop',l:'Balance of Payments'},{k:'tr_reserves',l:'Central Bank Reserves'},{k:'tr_rates',l:'Banking & Financial Markets'},{k:'explorador',l:'Blackboard'},{k:'tr_sources',l:'Sources & Method'}]:[{k:'resumen',l:'Resumen'},{k:'explorador',l:'Blackboard'},{k:'actividad',l:'Actividad'},{k:'empleo',l:'Empleo'},{k:'precios',l:'Precios'},{k:'vivienda',l:'Vivienda'},{k:'credito',l:'Créditos y depósitos'},{k:'publico',l:'Sector público'},{k:'exterior',l:'Sector exterior'},{k:'previsiones',l:'Previsiones BBVA Research'},{k:'bigdata',l:'Big Data'},{k:'migracion',l:'Análisis de migración'},{k:'tablas',l:'Tablas'},{k:'fuentes',l:'Fuentes y método'}];
 const TITLES={vivienda:'Vivienda',actividad:'Actividad y demanda',empleo:'Mercado laboral',precios:'Precios y salarios',publico:'Sector público',exterior:'Sector exterior',financiero:'Condiciones financieras',credito:'Créditos y depósitos'};
 
 /* KPI tiles: polarity +1 = up is favourable, -1 = up is unfavourable, 0 = no judgement */
@@ -912,9 +912,9 @@ ${isEN()?`  <div class="prose">
 /* -------------------------------------------------------------- explorer: gallery, multi-series chart and scatter */
 const TURKEY_BLOCKS={GDP_EXPENDITURE:'PIB por el gasto',GDP_PRODUCTION:'PIB por la producción',
   HIGH_FREQUENCY_ACTIVITY:'Actividad de alta frecuencia',LABOUR_MARKET:'Mercado laboral',
-  PMI_CAPACITY:'PMI y utilización de capacidad',CONFIDENCE:'Confianza',INTEREST_RATES:'Banking & Financial Markets',INFLATION:'Inflation',BALANCE_OF_PAYMENTS:'Balance of Payments',EXTERNAL_TRADE:'External Trade',other:'Otras series'};
+  PMI_CAPACITY:'PMI y utilización de capacidad',CONFIDENCE:'Confianza',INTEREST_RATES:'Banking & Financial Markets',INFLATION:'Inflation',BALANCE_OF_PAYMENTS:'Balance of Payments',EXTERNAL_TRADE:'External Trade',CENTRAL_BANK_RESERVES:'Central Bank Reserves & FX Position',other:'Otras series'};
 Object.assign(EN,{'PIB por el gasto':'GDP by expenditure','PIB por la producción':'GDP by production',
-  'Actividad de alta frecuencia':'High-frequency activity','Mercado laboral':'Labour market',
+  'Actividad de alta frecuencia':'High-frequency activity','Mercado laboral':'Labour market','Reservas del banco central y posición FX':'Central Bank Reserves & FX Position',
   'PMI y utilización de capacidad':'PMI and capacity utilisation',Confianza:'Confidence','Otras series':'Other series',
   'Consumo, gasto público e inversión':'Consumption, government spending and investment',
   'Agricultura, industria y construcción':'Agriculture, industry and construction',
@@ -1283,12 +1283,13 @@ const trLine=(t,sub,ids)=>({t,sub,lines:trSeries(ids)});
 const trBop=(suffix,t)=>({t,sub:'USD billion · current account (+) deficit; financial account and NEO (+) inflow; reserve transactions (−) accumulation',bars:trSeries(['BOP_FIN','BOP_NEO','BOP_RES'].map(x=>x+suffix)).map((v,i)=>({...v,color:['--s2','--s3','--s4'][i]})),lines:trSeries(['BOP_CAD'+suffix]),stack:true,zero:true});
 Object.assign(TR_LABELS,{FX_TIME_DEPOSITS:'FX time deposits',FX_DEMAND_DEPOSITS:'FX demand deposits',DEPOSIT_DOLLARIZATION:'Deposit dollarization',GDP_YOY:'GDP YoY',GDP_QOQ_SCA:'GDP QoQ (SCA)',GDP_DEMAND_CONSUMPTION:'Consumption',GDP_DEMAND_INVESTMENT:'Investment',GDP_DEMAND_GOVERNMENT:'Government expenditure',GDP_DEMAND_NET_EXPORTS:'Net exports',GDP_DEMAND_RESIDUAL:'Inventories / residual',GDP_SUPPLY_AGRICULTURE:'Agriculture',GDP_SUPPLY_INDUSTRY:'Industry',GDP_SUPPLY_CONSTRUCTION:'Construction',GDP_SUPPLY_SERVICES:'Services',GDP_SUPPLY_RESIDUAL:'Taxes / residual'});
 Object.assign(TR_LABELS,{LABOUR_FORCE_PARTICIPATION_RATE:'Labour force participation rate',EMPLOYMENT_RATE:'Employment rate',UNEMPLOYMENT_RATE:'Unemployment rate',TOTAL_UNDERUTILIZATION_RATE:'Total labour underutilisation rate',POTENTIAL_LF_AND_UNEMPLOYMENT:'Potential labour force and unemployment'});
+Object.assign(TR_LABELS,{RES_FOREIGN_ASSETS:'Foreign Assets',RES_GROSS:'Gross Reserves',RES_OFFICIAL:'Official Reserves',RES_FX_HQLA:'FX (HQLA)',RES_CASH:'Cash',RES_DEPOSITS:'Deposits',RES_SECURITIES:'Securities',RES_GOLD:'Gold',RES_SDR:'SDR',RES_NON_INT_GOLD:'Non-international Gold',RES_LEGAL_CLAIMS:'Claims under legal proceedings',RES_OTHER_ASSETS:'Other Assets',RES_TOTAL_LIABILITIES:'Total Liabilities',RES_GROSS_INT_LIABILITIES:'Gross International Liabilities',RES_RR_CASH:'Reserve Requirements - Cash',RES_RR_GOLD:'Reserve Requirements - Gold',RES_DOMESTIC_BANKS:'Domestic Banks (Cash, Gold, Collateral)',RES_FOREIGN_CITIZENS_LETTERS:'Foreign citizens + letters of credit',RES_FOREIGN_BANKS:'Foreign Banks',RES_SDR_LIABILITY:'SDR liability',RES_TREASURY_DEPOSITS:'Treasury deposits',RES_GROSS_TREASURY_DEPOSITS:'Gross Treasury deposits',RES_NEG_SDR:'-SDR',RES_SDR_DETAIL:'SDR detail',RES_NET_FX:'CBRT Net FX Position',RES_NET:'Net Reserves',RES_SWAPS_LOCAL:'Swaps with Local Banks',RES_SWAPS_FOREIGN:'Swaps with Foreign CBs',RES_SWAPS_TOTAL:'Total Swaps',RES_NET_FX_EX_SWAPS:'CBRT Net FX Position (excl swaps)',RES_NET_EX_SWAPS:'Net Reserves (excl swaps)',RES_FOREIGN_ASSETS_DAILY:'Foreign Assets, daily',RES_NET_FX_DAILY:'CBRT Net FX Position, daily',RES_NET_FX_EX_SWAPS_DAILY:'CBRT Net FX Position (excl swaps), daily'});
 const trGDPLine=()=>trSeries(['GDP_YOY']).map(v=>({...v,color:'--ink'}));
 const trGDPStack=(side,t,items)=>({t,sub:'YoY GDP growth (%) · estimated contributions (pp); residual reconciles to GDP',bars:trSeries(items.map(i=>'GDP_'+side+'_'+i)),lines:trGDPLine(),stack:true,zero:true,height:300});
 const TR_FIGS={tr_activity:[{t:'Real GDP growth',sub:'% YoY and % QoQ (seasonally and calendar adjusted; not annualised)',bars:trSeries(['GDP_QOQ_SCA']).map(v=>({...v,color:'--qbar'})),lines:trGDPLine(),zero:true,height:300},trGDPStack('DEMAND','GDP growth contributions: demand',['CONSUMPTION','INVESTMENT','GOVERNMENT','NET_EXPORTS','RESIDUAL']),trGDPStack('SUPPLY','GDP growth contributions: supply',['AGRICULTURE','INDUSTRY','CONSTRUCTION','SERVICES','RESIDUAL'])],tr_rates:[trLine('Loan rates (flow)','% · weekly loan observations; funding daily',['COMMERCIAL','CONSUMER','FUNDING']),trLine('Credit spreads (flow)','% · effective relative spreads, as calculated in R',['COMMERCIAL','CONSUMER','DEPOSIT','COMM_SPREAD','CONS_SPREAD']),trLine('Consumer loans (flow)','% · weekly',['GPL','AUTO','MORTGAGE']),trLine('Funding rates','% · daily',['FUNDING','REPO','LOWER_BAND','UPPER_BAND']),{t:'FX deposits by type',sub:'USD billion · daily · components (left), total (right)',lines:trSeries(['FX_TIME_DEPOSITS','FX_DEMAND_DEPOSITS']),rlines:[{id:'derived_fx_total',name:'Total FX deposits (right)',color:'--muted'}],fxTotal:true,zero:false},trLine('Deposit dollarization rate','% · daily',['DEPOSIT_DOLLARIZATION'])],tr_bop:[trBop('','Monthly'),trBop('_12M','12-month sum')],tr_trade:[trLine('Monthly','USD billion',['TRADE_EXPORT','TRADE_IMPORT','TRADE_BALANCE']),trLine('12-month sum','USD billion',['TRADE_EXPORT_12M','TRADE_IMPORT_12M','TRADE_BALANCE_12M'])],tr_cpi:[trLine('Goods vs services','% year-on-year',['CPI_HEADLINE','CPI_GOODS','CPI_SERVICES']),trLine('Headline vs core','% year-on-year',['CPI_HEADLINE','CPI_CORE_B','CPI_CORE_C']),trLine('Goods vs services (trend)','% month-on-month · three-month moving average, seasonally adjusted',['TREND_CPI','TREND_GOODS','TREND_SERVICES']),trLine('Headline vs core (trend)','% month-on-month · three-month moving average, seasonally adjusted',['TREND_CPI','TREND_CORE_B','TREND_CORE_C'])]};
 TR_FIGS.tr_labour=[trLine('Unemployment and labour underutilisation','% · monthly · population aged 15+',['UNEMPLOYMENT_RATE','TOTAL_UNDERUTILIZATION_RATE','POTENTIAL_LF_AND_UNEMPLOYMENT']),trLine('Labour force participation and employment','% · monthly · population aged 15+',['LABOUR_FORCE_PARTICIPATION_RATE','EMPLOYMENT_RATE'])];
 function viewTurkeySources(){
- const groups=[['Activity',['GDP_EXPENDITURE','GDP_PRODUCTION','HIGH_FREQUENCY_ACTIVITY','PMI_CAPACITY','CONFIDENCE']],['Labour Market',['LABOUR_MARKET']],['Inflation',['INFLATION']],['External Trade',['EXTERNAL_TRADE']],['Balance of Payments',['BALANCE_OF_PAYMENTS']],['Banking & Financial Markets',['INTEREST_RATES']]];
+ const groups=[['Activity',['GDP_EXPENDITURE','GDP_PRODUCTION','HIGH_FREQUENCY_ACTIVITY','PMI_CAPACITY','CONFIDENCE']],['Labour Market',['LABOUR_MARKET']],['Inflation',['INFLATION']],['External Trade',['EXTERNAL_TRADE']],['Balance of Payments',['BALANCE_OF_PAYMENTS']],['Central Bank Reserves',['CENTRAL_BANK_RESERVES']],['Banking & Financial Markets',['INTEREST_RATES']]];
  const entries=Object.entries(S());
  const sourceInfo=(s)=>{
    const codes=[...new Set(s.source.match(/TP\.[A-Za-z0-9.]+/g)||[])];
@@ -1297,12 +1298,12 @@ function viewTurkeySources(){
    if(s.block==='LABOUR_MARKET') { const basic=s.code.includes('PARTICIPATION_RATE')||s.code.includes('EMPLOYMENT_RATE')||s.code.includes('UNEMPLOYMENT_RATE'); codes.push((basic?'DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C · ISGUCU_GOSTERGE=':'DF_ISGUCU_AYLIK_TAMAMLAYICI_GOSTERGE_C · ISGUCU_GOSTERGE=')+(s.code.includes('PARTICIPATION_RATE')?'6':s.code.includes('EMPLOYMENT_RATE')?'7':s.code.includes('UNEMPLOYMENT_RATE')?'8':s.code.includes('POTENTIAL_LF')?'10':'11')); }
    const evds=s.source.includes('EVDS');
    const tuik=s.source.includes('TurkStat');
-   const links=[s.source.includes('BRSA')?'<a href="https://www.bddk.org.tr/BultenGunluk" target="_blank" rel="noopener">BRSA Daily Bulletin</a>':'',evds?'<a href="https://evds3.tcmb.gov.tr/" target="_blank" rel="noopener">CBRT EVDS</a>':'',tuik?'<a href="https://data.tuik.gov.tr/" target="_blank" rel="noopener">TurkStat</a>':''].filter(Boolean).join(' / ');
+   const links=[s.source.includes('BRSA')?'<a href="https://www.bddk.org.tr/BultenGunluk" target="_blank" rel="noopener">BRSA Daily Bulletin</a>':'',evds?'<a href="https://evds3.tcmb.gov.tr/" target="_blank" rel="noopener">CBRT EVDS</a>':'',tuik?'<a href="https://data.tuik.gov.tr/" target="_blank" rel="noopener">TurkStat</a>':'',s.source.includes('World Bank')?'<a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">World Bank Pink Sheet</a>':''].filter(Boolean).join(' / ');
    return [links||esc(s.source),codes.length?codes.map(esc).join(', '):'Not specified in snapshot'];
  };
  const label=(s)=>{
    const id=s.code.replace(/^TR_/,'');
-   const names={GPL:'General purpose loan rate',AUTO:'Auto loan rate',MORTGAGE:'Mortgage loan rate',COMMERCIAL:'Commercial loan rate',CONSUMER:'Consumer loan rate',DEPOSIT:'TL deposit rate',COMM_SPREAD:'Commercial loan / deposit spread',CONS_SPREAD:'Consumer loan / deposit spread',FUNDING:'CBRT average funding rate',REPO:'BIST overnight repo rate',LOWER_BAND:'Lower corridor rate',UPPER_BAND:'Upper corridor rate'};
+   const names={GPL:'General purpose loan rate',AUTO:'Auto loan rate',MORTGAGE:'Mortgage loan rate',COMMERCIAL:'Commercial loan rate',CONSUMER:'Consumer loan rate',DEPOSIT:'TL deposit rate',COMM_SPREAD:'Commercial loan / deposit spread',CONS_SPREAD:'Consumer loan / deposit spread',FUNDING:'CBRT average funding rate',REPO:'BIST overnight repo rate',LOWER_BAND:'Lower corridor rate',UPPER_BAND:'Upper corridor rate',RES_FOREIGN_ASSETS_DAILY:'Foreign Assets (daily)',RES_NET_FX_DAILY:'CBRT Net FX Position (daily)',RES_NET_FX_EX_SWAPS_DAILY:'CBRT Net FX Position excluding swaps (daily)',RES_NET_FX_EX_SWAPS:'CBRT Net FX Position excluding swaps',RES_NET_EX_SWAPS:'Net Reserves excluding swaps'};
    if(names[id]) return names[id];
    if(id.startsWith('TREND_')) return (TR_LABELS[id]||s.label)+' inflation trend';
    if(id.startsWith('CPI_')) return (TR_LABELS[id]||s.label)+' inflation';
@@ -1328,12 +1329,91 @@ function viewTurkeySources(){
  <p><strong>Inflation.</strong> Annual rates use 2025-base CPI indices and a 12-month lag. Trend inflation is the trailing three-month arithmetic average of monthly changes in official seasonally adjusted index levels, not annualised.</p>
  <p><strong>External Trade.</strong> Exports and imports are shown in USD billions; the balance is exports less imports. Twelve-month totals are trailing sums of complete months. The pipeline assumes source values are in USD thousands and divides by one million.</p>
  <p><strong>Balance of Payments.</strong> Monthly flows and trailing 12-month totals are displayed in USD billions (source values assumed to be USD millions). Current account, financial account and reserve transaction signs are reversed relative to the inputs: positive current account indicates a deficit, positive financial account and net errors and omissions indicate inflows, and negative reserve transactions indicate accumulation.</p>
+ <p><strong>Central Bank Reserves & FX Position.</strong> Weekly gross and net reserves and daily foreign assets and net FX position use the EVDS series and USD/TRY conversion specified in the source pipeline. Swap-adjusted measures subtract total swaps. Historical swap observations are taken from the supplied workbook; domestic swap legs are refreshed from EVDS, while the latest foreign-central-bank swap estimate is carried forward between reports. After the workbook's last observation, total swaps are estimated from the refreshed domestic legs and that carried-forward foreign-CB value. The non-international-gold table row uses the latest available World Bank monthly average gold price (USD per troy ounce), so it is an estimate rather than a daily Bloomberg mark.</p>
  <p><strong>Banking & Financial Markets.</strong> Loan and deposit flow rates are weekly; CBRT funding and BIST overnight repo rates are daily. Relative loan/deposit spreads equal 100 × [(1 + loan rate/100)/(1 + deposit rate/100) − 1], not simple percentage-point differences. Overnight borrowing and lending rates are retrieved directly from the CBRT's official interest rate decisions table. The latest effective rates are carried forward to daily frequency. FX time and demand deposit stocks come from the <a href="https://www.bddk.org.tr/BultenGunluk" target="_blank" rel="noopener">BRSA Daily Bulletin</a> (USD million converted to USD billion). The FX deposit chart shows the two components on the left axis and their sum on the right axis. Deposit dollarization is the sum of FX time and demand deposits divided by their combined total deposits, multiplied by 100. Observations retain bulletin dates; unavailable dates are not imputed.</p>
  <p><strong>Revisions and limitations.</strong> Official data may be revised. Missing periods are not replaced with zero. Estimated GDP contributions are not official published contributions. Trade and balance of payments unit conversions follow the pipeline assumptions and should be checked against source metadata.</p>
  <p><strong>Updates.</strong> <code>R/update_data.R</code> rebuilds the Türkiye snapshot. GitHub Actions (<code>update-and-deploy.yml</code>) runs daily at approximately 09:15 and 17:15 Türkiye time, including weekends, and can be launched manually from Actions. A successful validated build deploys the site. The Refresh data button re-reads the published snapshot; the page also checks every 15 minutes. Neither triggers a new source download.</p>
  <p class="stamp">Last successful data fetch: ${esc(driveData.updatedAt||'Unavailable')} · Latest observation: ${esc(DATA.meta.refreshed||'Unavailable')} · ${entries.length} series · Source: <a href="drive_ingestion/snapshots/turkey.json">turkey.json</a></p>
  </div><div style="margin-top:24px"><h3>Series catalogue</h3><p class="note">Available series, source, input codes, treatment and latest observation. Dashboard IDs appear below each series name. Codes are shown as recorded in the snapshot (GDP decompositions may list multiple inputs).</p>
  ${entries.length?`<div class="tblwrap"><table class="tr-catalogue"><thead><tr><th scope="col">Series</th><th scope="col">Source</th><th scope="col">Code / inputs</th><th scope="col">Treatment</th><th scope="col">Latest observation</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="note">${turkeyLoading?'Loading series catalogue…':'No series are currently available.'}</p>`}</div>`;
+}
+
+let reserveSelectedDate='';
+const reserveTableRows=[
+  {group:'Reserve assets'},
+  {id:'RES_FOREIGN_ASSETS',label:'Foreign Assets'},
+  {id:'RES_GROSS',label:'Gross Reserves'},
+  {id:'RES_OFFICIAL',label:'Official Reserves'},
+  {id:'RES_FX_HQLA',label:'FX (HQLA)'},
+  {id:'RES_CASH',label:'Cash'},
+  {id:'RES_DEPOSITS',label:'Deposits'},
+  {id:'RES_SECURITIES',label:'Securities'},
+  {id:'RES_GOLD',label:'Gold'},
+  {id:'RES_SDR',label:'SDR'},
+  {id:'RES_NON_INT_GOLD',label:'Non-international Gold (World Bank monthly estimate)'},
+  {id:'RES_LEGAL_CLAIMS',label:'Claims under legal proceedings'},
+  {id:'RES_OTHER_ASSETS',label:'Other Assets'},
+  {group:'Liabilities'},
+  {id:'RES_TOTAL_LIABILITIES',label:'Total Liabilities'},
+  {id:'RES_GROSS_INT_LIABILITIES',label:'Gross International Liabilities'},
+  {id:'RES_RR_CASH',label:'Reserve Requirements - Cash'},
+  {id:'RES_RR_GOLD',label:'Reserve Requirements - Gold'},
+  {id:'RES_DOMESTIC_BANKS',label:'Domestic Banks (Cash, Gold, Collateral)'},
+  {id:'RES_FOREIGN_CITIZENS_LETTERS',label:'Foreign citizens + letters of credit'},
+  {id:'RES_FOREIGN_BANKS',label:'Foreign Banks'},
+  {id:'RES_SDR_LIABILITY',label:'SDR'},
+  {id:'RES_TREASURY_DEPOSITS',label:'Treasury deposits'},
+  {id:'RES_GROSS_TREASURY_DEPOSITS',label:'Gross'},
+  {id:'RES_NEG_SDR',label:'-SDR'},
+  {id:'RES_SDR_DETAIL',label:'SDR'},
+  {group:'Net positions and swaps'},
+  {id:'RES_NET_FX',label:'CBRT Net FX Position'},
+  {id:'RES_NET',label:'Net Reserves'},
+  {id:'RES_SWAPS_LOCAL',label:'Swaps with Local Banks'},
+  {id:'RES_SWAPS_FOREIGN',label:'Swaps with Foreign CBs'},
+  {id:'RES_SWAPS_TOTAL',label:'Total Swaps'},
+  {id:'RES_NET_FX_EX_SWAPS',label:'CBRT Net FX Position (excl swaps)'},
+  {id:'RES_NET_EX_SWAPS',label:'Net Reserves (excl swaps)'}
+];
+function viewTurkeyReserves(){
+ const weeklyId=id=>'drive_tr_TR_'+id;
+ const dates=(S()[weeklyId('RES_NET')]?.data||[]).map(o=>o[0]);
+ const latestDate=dates.at(-1)||'';
+ if(!dates.includes(reserveSelectedDate)) reserveSelectedDate=dates.length>1?dates.at(-2):latestDate;
+ const chartLines=(items)=>items.map(([id,name,color])=>({id:weeklyId(id),name,color}));
+ panel.innerHTML=`<div class="sechead"><h2>Central Bank Reserves & FX Position</h2>${rangeCtl()}</div>
+ <div class="grid">
+  <figure class="fig" style="margin:0"><div><h3>CBRT Reserves (weekly)</h3><div class="sub">USD billion · gross, net and net reserves excluding swaps</div></div><div class="lg" id="reserve-weekly-legend"></div><div class="chart" id="reserve-weekly-chart"></div><figcaption class="src">Source: CBRT EVDS; swap history from the supplied workbook</figcaption></figure>
+  <figure class="fig" style="margin:0"><div><h3>CBRT FX Position (daily)</h3><div class="sub">USD billion · foreign assets, net position and net position excluding swaps</div></div><div class="lg" id="reserve-daily-legend"></div><div class="chart" id="reserve-daily-chart"></div><figcaption class="src">Source: CBRT EVDS; foreign-CB swaps carried forward from the latest workbook observation</figcaption></figure>
+ </div>
+ <div class="tblhead"><h3>Reserves table</h3><label class="picklab" for="reserve-date">Select date <select id="reserve-date" class="axsel">${dates.map(d=>`<option value="${esc(d)}" ${d===reserveSelectedDate?'selected':''}>${esc(fmtDate(d,'W'))}</option>`).join('')}</select></label></div>
+ <p class="note">USD billions. The latest observation is shown beside the selected date; change is latest minus selected. Non-international gold uses the latest available World Bank monthly average price.</p>
+ <div class="tblwrap" id="reserve-table-wrap"></div>
+ <p class="note">Swap observations after the supplied historical workbook are estimated using refreshed domestic EVDS swap legs and the latest reported foreign-central-bank swap position, carried forward.</p>`;
+ bindRange();
+ const draw=()=>{
+  const weekly=chartLines([['RES_GROSS','Gross Reserves','--s1'],['RES_NET','Net Reserves','--s2'],['RES_NET_EX_SWAPS','Net Reserves (excl swaps)','--s3']]);
+  const daily=chartLines([['RES_FOREIGN_ASSETS_DAILY','Foreign Assets','--s1'],['RES_NET_FX_DAILY','CBRT Net FX Position','--s2'],['RES_NET_FX_EX_SWAPS_DAILY','CBRT Net FX Position (excl swaps)','--s3']]);
+  document.getElementById('reserve-weekly-legend').innerHTML=legendHTML(weekly);
+  document.getElementById('reserve-daily-legend').innerHTML=legendHTML(daily);
+  drawChart(document.getElementById('reserve-weekly-chart'),{lines:weekly,height:300,aria:'CBRT weekly reserves'});
+  drawChart(document.getElementById('reserve-daily-chart'),{lines:daily,height:300,aria:'CBRT daily FX position'});
+  const selected=document.getElementById('reserve-date')?.value||reserveSelectedDate;
+  reserveSelectedDate=selected;
+  const value=(id,date)=>{
+   const obs=S()[weeklyId(id)]?.data?.find(o=>o[0]===date);
+   return obs&&Number.isFinite(obs[1])?obs[1]:null;
+  };
+  const tableRows=reserveTableRows.map(row=>{
+   if(row.group) return `<tr class="grp"><td colspan="4">${esc(row.group)}</td></tr>`;
+   const a=value(row.id,selected), b=value(row.id,latestDate), change=a==null||b==null?null:b-a;
+   return `<tr><td>${esc(row.label)}</td><td>${fmtN(a,1)}</td><td>${fmtN(b,1)}</td><td>${fmtN(change,1)}</td></tr>`;
+  }).join('');
+  document.getElementById('reserve-table-wrap').innerHTML=`<table><thead><tr><th scope="col">USD bn</th><th scope="col">${esc(fmtDate(selected,'W'))}</th><th scope="col">Latest · ${esc(fmtDate(latestDate,'W'))}</th><th scope="col">Change</th></tr></thead><tbody>${tableRows}</tbody></table>`;
+  tr(panel);
+ };
+ panel.querySelector('#reserve-date')?.addEventListener('change',e=>{reserveSelectedDate=e.target.value;draw();});
+ draw(); observe(draw);
 }
 
 function viewTurkeySection(){
@@ -1369,13 +1449,14 @@ function go(k){ if(k==='financiero'){k='explorador';ex.view='pizarra';} state.ta
 function render(){ renderTabs(); panel.setAttribute('aria-labelledby','tab-'+state.tab); if(ro){ro.disconnect();ro=null;}
   if(IS_TURKEY){
     if(state.tab==='tr_sources') viewTurkeySources();
+    else if(state.tab==='tr_reserves') viewTurkeyReserves();
     else if(TR_FIGS[state.tab]) viewTurkeySection();
     else if(DATA.meta.n_series) viewExplorer();
     else panel.innerHTML=`<p class="note">${turkeyLoading?(isEN()?'Loading data…':'Cargando datos…'):(isEN()?'Data unavailable.':'Datos no disponibles.')}</p>`;
     const title='Türkiye Macro Monitor';
     document.title=title;
     document.querySelector('.mast h1').textContent=title;
-    document.querySelector('.mast .lede').textContent='Activity, labour market, inflation, external trade, balance of payments, banking and financial markets.';
+    document.querySelector('.mast .lede').textContent='Activity, labour market, inflation, external trade, balance of payments, central bank reserves and FX position, banking and financial markets.';
     document.getElementById('stamp').textContent=DATA.meta.n_series
       ? (isEN()?'Latest observation: ':'Última observación: ')+DATA.meta.refreshed+' · '+DATA.meta.n_series+' series'+(driveData.updatedAt?' · Last successful fetch: '+driveData.updatedAt:'') : '';
     document.getElementById('foot').textContent='Sources identified per chart and in Sources & Method. Not an official publication.';
