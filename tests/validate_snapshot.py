@@ -7,6 +7,16 @@ assert isinstance(j.get('origen'),dict)
 required = {'titulo_serie','subtitulo_descripcion','transformacion_y_calculo','fuente','frecuencia_y_cobertura_temporal','tipo_grafico','bloque','área','frecuencia','unidad','observaciones'}
 core = {'COMMERCIAL','CONSUMER','GPL','AUTO','MORTGAGE','DEPOSIT','FUNDING','REPO','COMM_SPREAD','CONS_SPREAD','CPI_HEADLINE','CPI_CORE_B','CPI_CORE_C','CPI_GOODS','CPI_SERVICES'} | {x+s for x in ('BOP_CAD','BOP_FIN','BOP_NEO','BOP_RES','TRADE_EXPORT','TRADE_IMPORT','TRADE_BALANCE') for s in ('','_12M')}
 core |= {'TREND_'+x for x in ('CPI','CORE_B','CORE_C','GOODS','SERVICES')}
+core |= {'RES_'+x for x in (
+    'FOREIGN_ASSETS','GROSS','OFFICIAL','FX_HQLA','CASH','DEPOSITS','SECURITIES',
+    'GOLD','SDR','NON_INT_GOLD','LEGAL_CLAIMS','OTHER_ASSETS','TOTAL_LIABILITIES',
+    'GROSS_INT_LIABILITIES','RR_CASH','RR_GOLD','DOMESTIC_BANKS',
+    'FOREIGN_CITIZENS_LETTERS','FOREIGN_BANKS','SDR_LIABILITY',
+    'TREASURY_DEPOSITS','GROSS_TREASURY_DEPOSITS','NEG_SDR','SDR_DETAIL',
+    'NET_FX','NET','SWAPS_LOCAL','SWAPS_FOREIGN','SWAPS_TOTAL',
+    'NET_FX_EX_SWAPS','NET_EX_SWAPS','FOREIGN_ASSETS_DAILY','NET_FX_DAILY',
+    'NET_FX_EX_SWAPS_DAILY'
+)}
 if '--legacy' not in sys.argv:
     core |= {'LOWER_BAND', 'UPPER_BAND',
              'LABOUR_FORCE_PARTICIPATION_RATE','EMPLOYMENT_RATE','UNEMPLOYMENT_RATE',
