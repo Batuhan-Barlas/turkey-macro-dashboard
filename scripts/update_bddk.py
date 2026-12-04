@@ -39,7 +39,7 @@ def deposits(rows):
     return selected
 
 
-def parse(html):
+def parse(html, old):
     soup = BeautifulSoup(html, 'html.parser')
     tag = soup.find(string=re.compile(r'Tarih:\s*\d'))
     if not tag:
@@ -51,20 +51,52 @@ def parse(html):
     date = datetime(int(year), MONTHS[month], int(day)).date()
     if date > datetime.now(ZoneInfo('Europe/Istanbul')).date():
         raise ValueError('Future bulletin date')
+    # Identify sections by historical item labels, not HTML table positions.
+    # TL and USD tables share labels, so verify magnitudes against stored USD.
+    latest = max(date_of(r['Tarih']) for r in old)
+    reference = [r for r in old if date_of(r['Tarih']) == latest]
+    anchors = {
+        SECTIONS[0]: ['Nakit Değerler', 'Zorunlu Karşılıklar', 'Menkul Değerler'],
+        SECTIONS[1]: ITEMS,
+        SECTIONS[2]: ['Gayrinakdi Kredi ve Yükümlülükler', 'Taahhütler', 'Türev Finansal Araçlar'],
+    }
     tables = soup.find_all('table')
-    if len(tables) != 6:
-        raise ValueError(f'Expected six bulletin tables, got {len(tables)}')
-    rows = []
-    for section, table in zip(SECTIONS, tables[3:6]):
-        raw = [[c.get_text(strip=True) for c in tr.find_all(['th', 'td'])] for tr in table.find_all('tr')]
-        raw = [r for r in raw if r]
-        if not raw or len(raw[0]) < 4 or [v.upper() for v in raw[0][1:4]] != ['TP', 'YP', 'TOPLAM']:
-            raise ValueError(f'Unexpected table header: {section}')
-        # Original notebook uses the second set of three tables (USD million).
-        for r in raw[1:]:
-            if len(r) < 4:
+    print(f'Bulletin {date}: {len(tables)} HTML tables')
+    candidates = {section: [] for section in SECTIONS}
+    for i, table in enumerate(tables, 1):
+        raw = [[c.get_text(strip=True) for c in tr.find_all(['th', 'td'], recursive=False)]
+               for tr in table.find_all('tr') if tr.find_parent('table') is table]
+        header = next((j for j, r in enumerate(raw)
+                       if len(r) >= 4 and [v.upper() for v in r[1:4]] == ['TP', 'YP', 'TOPLAM']), None)
+        if header is None:
+            print(f'Table {i}: skipped (no TP/YP/TOPLAM header)')
+            continue
+        data = [(r[0].lstrip('-').strip(), *map(clean, r[1:4])) for r in raw[header+1:] if len(r) >= 4]
+        labels = {r[0] for r in data}
+        for section in SECTIONS:
+            if not set(anchors[section]).issubset(labels):
                 continue
-            rows.append(dict(zip(COLS, [date.strftime('%d/%m/%Y'), section, r[0].lstrip('-').strip(), *map(clean, r[1:4])])))
+            prev = {r['Kalem']: r for r in reference if r['Bolum'] == section}
+            current = {r[0]: r for r in data}
+            ratios = []
+            for label in anchors[section]:
+                try:
+                    ratios.append(float(current[label][3]) / float(prev[label]['TOPLAM']))
+                except (KeyError, ValueError, ZeroDivisionError):
+                    raise ValueError(f'Cannot verify USD scale for {section}: {label}')
+            # Conservative continuity guard: reject TL-scale values and ambiguities.
+            plausible = all(0.5 <= ratio <= 2.0 for ratio in ratios)
+            print(f'Table {i}: {section}; ratios to stored USD totals: {ratios}; USD-scale match={plausible}')
+            if plausible:
+                candidates[section].append((i, data))
+    rows = []
+    for section in SECTIONS:
+        if len(candidates[section]) != 1:
+            raise ValueError(f'Expected one USD-scale table for {section}, found {len(candidates[section])}; refusing to modify history')
+        i, data = candidates[section][0]
+        print(f'Selected table {i}: {section}')
+        for label, tp, yp, total in data:
+            rows.append(dict(zip(COLS, [date.strftime('%d/%m/%Y'), section, label, tp, yp, total])))
     deposits(rows)
     return date, rows
 
@@ -79,7 +111,7 @@ def update():
         response = session.get(URL, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'}, timeout=(20, 60))
         response.raise_for_status()
         response.encoding = 'utf-8'
-        date, rows = parse(response.text)
+        date, rows = parse(response.text, old)
     latest = max(date_of(r['Tarih']) for r in old)
     if date <= latest:
         print(f'No new bulletin: {date}; latest stored: {latest}')
