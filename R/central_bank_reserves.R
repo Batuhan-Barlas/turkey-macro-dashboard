@@ -229,6 +229,22 @@ reserve_daily$Net_foreign_assets_ex_swaps <- reserve_daily$Net_foreign_assets -
 reserve_daily$Net_foreign_assets_ex_swaps_change <- c(
   NA_real_, diff(reserve_daily$Net_foreign_assets_ex_swaps)
 )
+daily_change <- data.frame(
+  date = reserve_daily$date,
+  change = reserve_daily$Net_foreign_assets_ex_swaps_change
+)
+daily_change <- daily_change[is.finite(daily_change$change), , drop = FALSE]
+daily_change$week_start <- daily_change$date -
+  as.integer(format(daily_change$date, '%w'))
+week_groups <- split(seq_len(nrow(daily_change)), daily_change$week_start)
+weekly_change_rows <- lapply(week_groups, function(ix) {
+  data.frame(
+    date = max(daily_change$date[ix]),
+    cumulative_change = sum(daily_change$change[ix])
+  )
+})
+reserve_weekly_change <- do.call(rbind, weekly_change_rows)
+rownames(reserve_weekly_change) <- NULL
 
 reserve_series <- list(
   RES_FOREIGN_ASSETS = list(reserve_weekly, 'Foreign_GR', 'Foreign Assets'),
@@ -270,7 +286,8 @@ reserve_series <- list(
   RES_FOREIGN_ASSETS_DAILY = list(reserve_daily, 'Foreign_GR', 'Foreign Assets, daily'),
   RES_NET_FX_DAILY = list(reserve_daily, 'Net_foreign_assets', 'CBRT Net FX Position, daily'),
   RES_NET_FX_EX_SWAPS_DAILY = list(reserve_daily, 'Net_foreign_assets_ex_swaps', 'CBRT Net FX Position (excl swaps), daily'),
-  RES_NET_FX_EX_SWAPS_CHANGE_DAILY = list(reserve_daily, 'Net_foreign_assets_ex_swaps_change', 'Change in FX Position, daily')
+  RES_NET_FX_EX_SWAPS_CHANGE_DAILY = list(reserve_daily, 'Net_foreign_assets_ex_swaps_change', 'Change in FX Position, daily'),
+  RES_NET_FX_EX_SWAPS_CHANGE_WEEKLY = list(reserve_weekly_change, 'cumulative_change', 'Weekly cumulative change in FX Position')
 )
 
 reserve_methods <- c(
@@ -291,6 +308,7 @@ reserve_methods <- c(
   RES_NET_FX_EX_SWAPS='Net FX position less estimated total swaps',
   RES_NET_FX_EX_SWAPS_DAILY='Daily net FX position less domestic EVDS swap legs and carried-forward foreign-CB swaps',
   RES_NET_FX_EX_SWAPS_CHANGE_DAILY='First difference of daily CBRT Net FX Position excluding swaps; a directional proxy, not a direct intervention measure',
+  RES_NET_FX_EX_SWAPS_CHANGE_WEEKLY='Sum of daily first differences of CBRT Net FX Position excluding swaps within each calendar week; dated at the last available observation of the week',
   RES_NON_INT_GOLD='Residual estimate: Gross Reserves minus Official Reserves; may include differences in definitions or coverage'
 )
 
@@ -331,7 +349,8 @@ reserve_source_codes <- list(
   RES_FOREIGN_ASSETS_DAILY='TP.AB.A02, TP.DK.USD.A.YTL',
   RES_NET_FX_DAILY='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL',
   RES_NET_FX_EX_SWAPS_DAILY='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL; swap series and history',
-  RES_NET_FX_EX_SWAPS_CHANGE_DAILY='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL; swap series and history; daily first difference'
+  RES_NET_FX_EX_SWAPS_CHANGE_DAILY='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL; swap series and history; daily first difference',
+  RES_NET_FX_EX_SWAPS_CHANGE_WEEKLY='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL; swap series and history; weekly sum of daily first differences'
 )
 
 for (id in names(reserve_series)) {
