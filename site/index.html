@@ -121,7 +121,13 @@ td .u{color:var(--faint);font-size:12px;margin-left:4px}
 .reserve-table tr.reserve-major:not(:first-child) td{border-top:7px solid var(--ground)}
 .reserve-table tr.reserve-major td:first-child,.reserve-table tr.reserve-subtotal td:first-child{border-radius:4px 0 0 4px}
 .reserve-table tr.reserve-major td:last-child,.reserve-table tr.reserve-subtotal td:last-child{border-radius:0 4px 4px 0}
+.reserve-table tr.reserve-group td:first-child{font-weight:600}
 .reserve-table td.reserve-label{white-space:normal;line-height:1.35}
+.reserve-toggle{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.reserve-toggle::before{content:'›';display:inline-block;width:10px;color:var(--muted);font-size:17px;line-height:1;transition:transform .15s ease}
+.reserve-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
+.reserve-major .reserve-toggle::before,.reserve-subtotal .reserve-toggle::before{color:rgba(255,255,255,.85)}
+.reserve-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 .reserve-table td.depth-1{padding-left:30px}.reserve-table td.depth-2{padding-left:48px}
 .reserve-table td.depth-3{padding-left:66px}.reserve-table td.depth-4{padding-left:84px}
 .reserve-tag{display:inline-block;margin-left:7px;color:var(--muted);font:500 10.5px/1.3 var(--mono);letter-spacing:.02em;text-transform:uppercase;vertical-align:1px}
@@ -1312,7 +1318,7 @@ const trLine=(t,sub,ids)=>({t,sub,lines:trSeries(ids)});
 const trBop=(suffix,t)=>({t,sub:'USD billion · current account (+) deficit; financial account and NEO (+) inflow; reserve transactions (−) accumulation',bars:trSeries(['BOP_FIN','BOP_NEO','BOP_RES'].map(x=>x+suffix)).map((v,i)=>({...v,color:['--s2','--s3','--s4'][i]})),lines:trSeries(['BOP_CAD'+suffix]),stack:true,zero:true});
 Object.assign(TR_LABELS,{FX_TIME_DEPOSITS:'FX time deposits',FX_DEMAND_DEPOSITS:'FX demand deposits',DEPOSIT_DOLLARIZATION:'Deposit dollarization',GDP_YOY:'GDP YoY',GDP_QOQ_SCA:'GDP QoQ (SCA)',GDP_DEMAND_CONSUMPTION:'Consumption',GDP_DEMAND_INVESTMENT:'Investment',GDP_DEMAND_GOVERNMENT:'Government expenditure',GDP_DEMAND_NET_EXPORTS:'Net exports',GDP_DEMAND_RESIDUAL:'Inventories / residual',GDP_SUPPLY_AGRICULTURE:'Agriculture',GDP_SUPPLY_INDUSTRY:'Industry',GDP_SUPPLY_CONSTRUCTION:'Construction',GDP_SUPPLY_SERVICES:'Services',GDP_SUPPLY_RESIDUAL:'Taxes / residual'});
 Object.assign(TR_LABELS,{LABOUR_FORCE_PARTICIPATION_RATE:'Labour force participation rate',EMPLOYMENT_RATE:'Employment rate',UNEMPLOYMENT_RATE:'Unemployment rate',TOTAL_UNDERUTILIZATION_RATE:'Total labour underutilisation rate',POTENTIAL_LF_AND_UNEMPLOYMENT:'Potential labour force and unemployment'});
-Object.assign(TR_LABELS,{RES_FOREIGN_ASSETS:'Foreign Assets',RES_GROSS:'Gross Reserves',RES_OFFICIAL:'Official Reserves',RES_FX_HQLA:'FX (HQLA)',RES_CASH:'Cash',RES_DEPOSITS:'Deposits',RES_SECURITIES:'Securities',RES_GOLD:'Gold',RES_SDR:'SDR',RES_NON_INT_GOLD:'Non-international Gold',RES_LEGAL_CLAIMS:'Claims under legal proceedings',RES_OTHER_ASSETS:'Other Assets',RES_TOTAL_LIABILITIES:'Total Liabilities',RES_GROSS_INT_LIABILITIES:'Gross International Liabilities',RES_RR_CASH:'Reserve Requirements - Cash',RES_RR_GOLD:'Reserve Requirements - Gold',RES_DOMESTIC_BANKS:'Domestic Banks (Cash, Gold, Collateral)',RES_FOREIGN_CITIZENS_LETTERS:'Foreign citizens + letters of credit',RES_FOREIGN_BANKS:'Foreign Banks',RES_SDR_LIABILITY:'SDR liability',RES_TREASURY_DEPOSITS:'Treasury deposits',RES_GROSS_TREASURY_DEPOSITS:'Gross Treasury deposits',RES_NEG_SDR:'-SDR',RES_SDR_DETAIL:'SDR detail',RES_NET_FX:'CBRT Net FX Position',RES_NET:'Net Reserves',RES_SWAPS_LOCAL:'Swaps with Local Banks',RES_SWAPS_FOREIGN:'Swaps with Foreign CBs',RES_SWAPS_TOTAL:'Total Swaps',RES_NET_FX_EX_SWAPS:'CBRT Net FX Position (excl swaps)',RES_NET_EX_SWAPS:'Net Reserves (excl swaps)',RES_FOREIGN_ASSETS_DAILY:'Foreign Assets, daily',RES_NET_FX_DAILY:'CBRT Net FX Position, daily',RES_NET_FX_EX_SWAPS_DAILY:'CBRT Net FX Position (excl swaps), daily',RES_FX_LIABILITIES_DECOMP:'FX liabilities',RES_NET_FX_DECOMP:'Net FX position',RES_GOLD_LIABILITIES_DECOMP:'Gold liabilities',RES_NET_GOLD_DECOMP:'Net gold position',RES_NET_FX_EX_SWAPS_CHANGE_DAILY:'Change in FX Position'});
+Object.assign(TR_LABELS,{RES_FOREIGN_ASSETS:'Foreign Assets',RES_GROSS:'Gross Reserves',RES_OFFICIAL:'Official Reserves',RES_FX_HQLA:'FX (HQLA)',RES_CASH:'Cash',RES_DEPOSITS:'Deposits',RES_SECURITIES:'Securities',RES_GOLD:'Gold',RES_SDR:'SDR',RES_NON_INT_GOLD:'Non-international Gold',RES_LEGAL_CLAIMS:'Claims under legal proceedings',RES_OTHER_ASSETS:'Other Assets',RES_TOTAL_LIABILITIES:'Total Liabilities',RES_GROSS_INT_LIABILITIES:'Gross International Liabilities',RES_BANK_DEPOSITS:'Bank Deposits',RES_RR_CASH:'Reserve Requirements - Cash',RES_RR_GOLD:'Reserve Requirements - Gold',RES_DOMESTIC_BANKS:'Other (Cash, Gold, Collateral)',RES_FOREIGN_CITIZENS_LETTERS:'Foreign citizens + letters of credit',RES_FOREIGN_BANKS:'Foreign Bank Deposits',RES_SDR_LIABILITY:'SDR',RES_TREASURY_DEPOSITS:'Treasury deposits',RES_GROSS_TREASURY_DEPOSITS:'Gross Treasury deposits',RES_NEG_SDR:'-SDR',RES_OTHER_LIABILITIES:'Other liabilities',RES_NET_FX:'CBRT Net FX Position',RES_NET:'Net Reserves',RES_SWAPS_LOCAL:'Swaps with Local Banks',RES_SWAPS_FOREIGN:'Swaps with Foreign CBs',RES_SWAPS_TOTAL:'Total Swaps',RES_NET_FX_EX_SWAPS:'CBRT Net FX Position (excl swaps)',RES_NET_EX_SWAPS:'Net Reserves (excl swaps)',RES_FOREIGN_ASSETS_DAILY:'Foreign Assets, daily',RES_NET_FX_DAILY:'CBRT Net FX Position, daily',RES_NET_FX_EX_SWAPS_DAILY:'CBRT Net FX Position (excl swaps), daily',RES_FX_LIABILITIES_DECOMP:'FX liabilities',RES_NET_FX_DECOMP:'Net FX position',RES_GOLD_LIABILITIES_DECOMP:'Gold liabilities',RES_NET_GOLD_DECOMP:'Net gold position',RES_NET_FX_EX_SWAPS_CHANGE_DAILY:'Change in FX Position'});
 const trGDPLine=()=>trSeries(['GDP_YOY']).map(v=>({...v,color:'--ink'}));
 const trGDPStack=(side,t,items)=>({t,sub:'YoY GDP growth (%) · estimated contributions (pp); residual reconciles to GDP',bars:trSeries(items.map(i=>'GDP_'+side+'_'+i)),lines:trGDPLine(),stack:true,zero:true,height:300});
 const TR_FIGS={tr_activity:[{t:'Real GDP growth',sub:'% YoY and % QoQ (seasonally and calendar adjusted; not annualised)',bars:trSeries(['GDP_QOQ_SCA']).map(v=>({...v,color:'--qbar'})),lines:trGDPLine(),zero:true,height:300},trGDPStack('DEMAND','GDP growth contributions: demand',['CONSUMPTION','INVESTMENT','GOVERNMENT','NET_EXPORTS','RESIDUAL']),trGDPStack('SUPPLY','GDP growth contributions: supply',['AGRICULTURE','INDUSTRY','CONSTRUCTION','SERVICES','RESIDUAL'])],tr_rates:[trLine('Loan rates (flow)','% · weekly loan observations; funding daily',['COMMERCIAL','CONSUMER','FUNDING']),trLine('Credit spreads (flow)','% · effective relative spreads, as calculated in R',['COMMERCIAL','CONSUMER','DEPOSIT','COMM_SPREAD','CONS_SPREAD']),trLine('Consumer loans (flow)','% · weekly',['GPL','AUTO','MORTGAGE']),trLine('Funding rates','% · daily',['FUNDING','REPO','LOWER_BAND','UPPER_BAND']),{t:'FX deposits by type',sub:'USD billion · daily · components (left), total (right)',lines:trSeries(['FX_TIME_DEPOSITS','FX_DEMAND_DEPOSITS']),rlines:[{id:'derived_fx_total',name:'Total FX deposits (right)',color:'--muted'}],fxTotal:true,zero:false},trLine('Deposit dollarization rate','% · daily',['DEPOSIT_DOLLARIZATION'])],tr_bop:[trBop('','Monthly'),trBop('_12M','12-month sum')],tr_trade:[trLine('Monthly','USD billion',['TRADE_EXPORT','TRADE_IMPORT','TRADE_BALANCE']),trLine('12-month sum','USD billion',['TRADE_EXPORT_12M','TRADE_IMPORT_12M','TRADE_BALANCE_12M'])],tr_cpi:[trLine('Goods vs services','% year-on-year',['CPI_HEADLINE','CPI_GOODS','CPI_SERVICES']),trLine('Headline vs core','% year-on-year',['CPI_HEADLINE','CPI_CORE_B','CPI_CORE_C']),trLine('Goods vs services (trend)','% month-on-month · three-month moving average, seasonally adjusted',['TREND_CPI','TREND_GOODS','TREND_SERVICES']),trLine('Headline vs core (trend)','% month-on-month · three-month moving average, seasonally adjusted',['TREND_CPI','TREND_CORE_B','TREND_CORE_C'])]};
@@ -1368,31 +1374,33 @@ function viewTurkeySources(){
 }
 
 let reserveSelectedDate='';
+let reserveExpandedGroups=new Set();
 const reserveTableRows=[
   {id:'RES_FOREIGN_ASSETS',label:'Foreign Assets',kind:'major',depth:0},
   {id:'RES_GROSS',label:'Gross Reserves',kind:'subtotal',depth:1},
-  {id:'RES_OFFICIAL',label:'Official Reserves',kind:'detail',depth:2},
-  {id:'RES_FX_HQLA',label:'FX (HQLA)',kind:'detail',depth:3},
-  {id:'RES_CASH',label:'Cash',kind:'detail',depth:4},
-  {id:'RES_DEPOSITS',label:'Deposits',kind:'detail',depth:4},
-  {id:'RES_SECURITIES',label:'Securities',kind:'detail',depth:4},
-  {id:'RES_GOLD',label:'Gold',kind:'detail',depth:3},
-  {id:'RES_SDR',label:'SDR',kind:'detail',depth:3},
+  {id:'RES_OFFICIAL',label:'Official Reserves',kind:'detail',depth:2,group:'official_reserves'},
+  {id:'RES_FX_HQLA',label:'FX (HQLA)',kind:'detail',depth:3,group:'fx_hqla',parentGroup:'official_reserves'},
+  {id:'RES_CASH',label:'Cash',kind:'detail',depth:4,parentGroup:'fx_hqla'},
+  {id:'RES_DEPOSITS',label:'Deposits',kind:'detail',depth:4,parentGroup:'fx_hqla'},
+  {id:'RES_SECURITIES',label:'Securities',kind:'detail',depth:4,parentGroup:'fx_hqla'},
+  {id:'RES_GOLD',label:'Gold',kind:'detail',depth:3,parentGroup:'official_reserves'},
+  {id:'RES_SDR',label:'SDR',kind:'detail',depth:3,parentGroup:'official_reserves'},
   {id:'RES_NON_INT_GOLD',label:'Non-international Gold',kind:'detail',depth:2},
   {id:'RES_LEGAL_CLAIMS',label:'Claims under legal proceedings',kind:'detail',depth:1},
   {id:'RES_OTHER_ASSETS',label:'Other Assets',kind:'detail',depth:1},
   {id:'RES_TOTAL_LIABILITIES',label:'Total Liabilities',kind:'major',depth:0},
   {id:'RES_GROSS_INT_LIABILITIES',label:'Gross International Liabilities',kind:'subtotal',depth:1},
-  {id:'RES_RR_CASH',label:'Reserve Requirements - Cash',kind:'detail',depth:2},
-  {id:'RES_RR_GOLD',label:'Reserve Requirements - Gold',kind:'detail',depth:2},
-  {id:'RES_DOMESTIC_BANKS',label:'Domestic Banks (Cash, Gold, Collateral)',kind:'detail',depth:2},
+  {id:'RES_BANK_DEPOSITS',label:'Bank Deposits',kind:'detail',depth:2,group:'bank_deposits'},
+  {id:'RES_RR_CASH',label:'Reserve Requirements - Cash',kind:'detail',depth:3,parentGroup:'bank_deposits'},
+  {id:'RES_RR_GOLD',label:'Reserve Requirements - Gold',kind:'detail',depth:3,parentGroup:'bank_deposits'},
+  {id:'RES_DOMESTIC_BANKS',label:'Other (Cash, Gold, Collateral)',kind:'detail',depth:3,parentGroup:'bank_deposits'},
   {id:'RES_FOREIGN_CITIZENS_LETTERS',label:'Foreign citizens + letters of credit',kind:'detail',depth:2},
-  {id:'RES_FOREIGN_BANKS',label:'Foreign Banks',kind:'detail',depth:2},
+  {id:'RES_FOREIGN_BANKS',label:'Foreign Bank Deposits',kind:'detail',depth:2},
   {id:'RES_SDR_LIABILITY',label:'SDR',kind:'detail',depth:2},
-  {id:'RES_TREASURY_DEPOSITS',label:'Treasury deposits',kind:'detail',depth:1},
-  {id:'RES_GROSS_TREASURY_DEPOSITS',label:'Gross',kind:'detail',depth:2},
-  {id:'RES_NEG_SDR',label:'-SDR',kind:'detail',depth:2},
-  {id:'RES_SDR_DETAIL',label:'SDR',kind:'detail',depth:1},
+  {id:'RES_TREASURY_DEPOSITS',label:'Treasury deposits',kind:'detail',depth:1,group:'treasury_deposits'},
+  {id:'RES_GROSS_TREASURY_DEPOSITS',label:'Gross',kind:'detail',depth:2,parentGroup:'treasury_deposits'},
+  {id:'RES_NEG_SDR',label:'-SDR',kind:'detail',depth:2,parentGroup:'treasury_deposits'},
+  {id:'RES_OTHER_LIABILITIES',label:'Other liabilities',kind:'detail',depth:1},
   {id:'RES_NET_FX',label:'CBRT Net FX Position',kind:'major',depth:0},
   {id:'RES_NET',label:'Net Reserves',kind:'subtotal',depth:1},
   {id:'RES_SWAPS_LOCAL',label:'Swaps with Local Banks',kind:'detail',depth:1},
@@ -1417,7 +1425,7 @@ function viewTurkeyReserves(){
   <figure class="fig" style="margin:0"><div><h3>Gold Position Decomposition</h3><div class="sub">USD billion · gold assets, gold liabilities and net gold position</div></div><div class="lg" id="reserve-gold-legend"></div><div class="chart" id="reserve-gold-chart"></div><figcaption class="src">Source: CBRT EVDS; gold liabilities include reserve requirements, domestic banks, and Treasury deposits</figcaption></figure>
  </div>
  <div class="tblhead"><h3>Reserves table</h3><label class="picklab" for="reserve-date">Select date <select id="reserve-date" class="axsel">${dates.map(d=>`<option value="${esc(d)}" ${d===reserveSelectedDate?'selected':''}>${esc(fmtDate(d,'W'))}</option>`).join('')}</select></label></div>
- <div class="reserve-note" aria-label="Change direction legend"><span><b class="up">↑</b> increase</span><span><b class="down">↓</b> decrease</span><span>Direction only; not a good/bad signal.</span></div>
+ <div class="reserve-note" aria-label="Table guidance"><span><b class="up">↑</b> increase</span><span><b class="down">↓</b> decrease</span><span>Direction only; not a good/bad signal.</span><span>Use chevrons to expand or collapse grouped items.</span></div>
  <div class="tblwrap reserve-table-scroll" id="reserve-table-wrap"></div>
  <p class="note">Non-international gold is estimated as gross reserves minus official reserves; the residual may also reflect differences in definitions or coverage.</p>
  <p class="note">Swap observations after the supplied historical workbook are estimated using refreshed domestic EVDS swap legs and the latest reported foreign-central-bank swap position, carried forward.</p>`;
@@ -1459,10 +1467,17 @@ function viewTurkeyReserves(){
    return `<span class="reserve-change ${up?'up':'down'}" role="img" aria-label="${direction} of ${fmtN(Math.abs(rounded),1)} USD billion"><span class="arrow" aria-hidden="true">${arrow}</span>${fmtN(Math.abs(rounded),1)}</span>`;
   };
   const tableRows=reserveTableRows.map(row=>{
+   if(row.parentGroup&&!reserveExpandedGroups.has(row.parentGroup))return '';
    const a=value(row.id,selected), b=value(row.id,latestDate), change=a==null||b==null?null:b-a;
-   return `<tr class="reserve-row reserve-${row.kind}"><td class="reserve-label depth-${row.depth}">${esc(row.label)}${row.note?`<span class="reserve-tag">${esc(row.note)}</span>`:''}</td><td>${fmtN(a,1)}</td><td>${fmtN(b,1)}</td><td>${changeCell(change)}</td></tr>`;
+   const label=row.group?`<button type="button" class="reserve-toggle" data-reserve-toggle="${row.group}" aria-expanded="${reserveExpandedGroups.has(row.group)}">${esc(row.label)}</button>`:esc(row.label);
+   return `<tr class="reserve-row reserve-${row.kind}${row.group?' reserve-group':''}"><td class="reserve-label depth-${row.depth}">${label}${row.note?`<span class="reserve-tag">${esc(row.note)}</span>`:''}</td><td>${fmtN(a,1)}</td><td>${fmtN(b,1)}</td><td>${changeCell(change)}</td></tr>`;
   }).join('');
   document.getElementById('reserve-table-wrap').innerHTML=`<table class="reserve-table"><thead><tr><th scope="col">USD bn</th><th scope="col">${esc(fmtDate(selected,'W'))}</th><th scope="col">Latest · ${esc(fmtDate(latestDate,'W'))}</th><th scope="col">Change</th></tr></thead><tbody>${tableRows}</tbody></table>`;
+  document.querySelectorAll('[data-reserve-toggle]').forEach(button=>button.addEventListener('click',()=>{
+   const group=button.dataset.reserveToggle;
+   if(reserveExpandedGroups.has(group))reserveExpandedGroups.delete(group);else reserveExpandedGroups.add(group);
+   draw();
+  }));
   tr(panel);
  };
  panel.querySelector('#reserve-date')?.addEventListener('change',e=>{reserveSelectedDate=e.target.value;draw();});
