@@ -21,7 +21,11 @@ if '--legacy' not in sys.argv:
     core |= {'LOWER_BAND', 'UPPER_BAND',
              'LABOUR_FORCE_PARTICIPATION_RATE','EMPLOYMENT_RATE','UNEMPLOYMENT_RATE',
              'TOTAL_UNDERUTILIZATION_RATE','POTENTIAL_LF_AND_UNEMPLOYMENT'}
-assert {'TR_'+x for x in core} <= j['series'].keys(), 'Missing mandatory source series'
+missing = sorted({'TR_' + x for x in core} - j['series'].keys())
+
+assert not missing, (
+    'Missing mandatory source series: ' + ', '.join(missing)
+)
 for k,s in j['series'].items():
     assert re.fullmatch(r'[A-Za-z0-9_-]+',k) and required<=s.keys(),k
     assert s['frecuencia'] in ('Diaria','Semanal','Mensual','Trimestral','D','W','M','Q'),k
