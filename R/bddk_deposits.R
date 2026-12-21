@@ -18,6 +18,13 @@ update_bddk_deposits <- function(path = 'inputs/bddk_USD.csv') {
   src <- 'BRSA (BDDK Daily Bulletin)'
   add('FX_TIME_DEPOSITS',a$date,a$YP/1000,'FX time deposits','INTEREST_RATES','Diaria','USD bn',src,'Vadeli Mevduat YP; USD million divided by 1000')
   add('FX_DEMAND_DEPOSITS',b$date,b$YP/1000,'FX demand deposits','INTEREST_RATES','Diaria','USD bn',src,'Vadesiz Mevduat YP; USD million divided by 1000')
-  add('DEPOSIT_DOLLARIZATION',a$date,100*(a$YP+b$YP)/(a$TOPLAM+b$TOPLAM),'Deposit dollarization rate','INTEREST_RATES','Diaria','%',src,'100 * (time YP + demand YP) / (time TOPLAM + demand TOPLAM), USD basis')
+  ratio <- 100*(a$YP+b$YP)/(a$TOPLAM+b$TOPLAM)
+  # Trailing 14 calendar days, using available bulletin observations only.
+  ma14 <- vapply(seq_along(a$date), function(i) {
+    start <- a$date[i] - 13L
+    if (start < a$date[1]) return(NA_real_)
+    mean(ratio[a$date >= start & a$date <= a$date[i]])
+  }, numeric(1))
+  add('DEPOSIT_DOLLARIZATION',a$date,ma14,'Deposit dollarization rate (14-day MA)','INTEREST_RATES','Diaria','%',src,'Trailing 14 calendar day mean of 100 * (time YP + demand YP) / (time TOPLAM + demand TOPLAM), USD basis; available bulletin dates only; full calendar windows')
   message('BRSA deposits: ', nrow(a), ' dates, latest ', max(a$date))
 }
