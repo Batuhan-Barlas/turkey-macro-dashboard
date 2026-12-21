@@ -95,11 +95,23 @@ if '--legacy' not in sys.argv:
         assert s['frecuencia'] == 'Diaria', id
         assert s['unidad'] == ('%' if id == ids[-1] else 'USD bn'), id
         actual.append(dict(s['observaciones']))
-        assert set(actual[-1]) == set(deposits), id
+        if id != ids[-1]:
+            assert set(actual[-1]) == set(deposits), id
+    ratios = {}
     for day, parts in deposits.items():
         a, b = parts['Vadeli Mevduat'], parts['Vadesiz Mevduat']
-        expected = [a[0]/1000, b[0]/1000, 100*(a[0]+b[0])/(a[1]+b[1])]
-        assert 0 <= expected[-1] <= 100, day
-        for values, v in zip(actual, expected):
+        ratios[dt.date.fromisoformat(day)] = 100*(a[0]+b[0])/(a[1]+b[1])
+        assert 0 <= ratios[dt.date.fromisoformat(day)] <= 100, day
+        for values, v in zip(actual[:2], [a[0]/1000, b[0]/1000]):
             assert math.isclose(values[day], v, rel_tol=1e-10, abs_tol=1e-10), day
+    expected_ma = {}
+    for day in sorted(ratios):
+        start = day - dt.timedelta(days=13)
+        if start < min(ratios):
+            continue
+        window = [ratios[d] for d in sorted(ratios) if start <= d <= day]
+        expected_ma[day.isoformat()] = sum(window)/len(window)
+    assert expected_ma and actual[2].keys() == expected_ma.keys(), 'Dollarization MA dates'
+    for day, v in expected_ma.items():
+        assert math.isclose(actual[2][day], v, rel_tol=1e-10, abs_tol=1e-10), (day, 'Dollarization MA')
     print(f'BRSA deposits and dollarization validated: {len(deposits)} dates.')
