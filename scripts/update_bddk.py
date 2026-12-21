@@ -105,38 +105,49 @@ def parse(html, old):
 
 
 def download_bulletin(session):
-    """Try trusted CA bundles and official hostnames; never disable TLS verification."""
+    """Prefer verified HTTPS; allow a narrowly scoped BRSA fallback."""
     headers = {'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'}
     bundles = [('Requests default', True)]
-    system_ca = ssl.get_default_verify_paths().cafile
-    for path in (os.environ.get('BRSA_CA_BUNDLE'), system_ca,
+    for path in (os.environ.get('BRSA_CA_BUNDLE'), ssl.get_default_verify_paths().cafile,
                  '/etc/ssl/certs/ca-certificates.crt'):
         if path and Path(path).is_file() and path not in [v for _, v in bundles]:
             bundles.append((path, path))
-    errors = []
-    for url in (URL, 'https://bddk.org.tr/BultenGunluk'):
-        for label, verify in bundles:
-            try:
-                print(f'BRSA HTTPS attempt: {url}; CA bundle: {label}', flush=True)
-                response = session.get(url, headers=headers, timeout=(20, 60), verify=verify, allow_redirects=False)
-                for _ in range(5):
-                    if not response.is_redirect:
-                        break
-                    target = urljoin(response.url, response.headers['Location'])
-                    parsed = urlsplit(target)
-                    if parsed.scheme != 'https' or parsed.hostname not in {'bddk.org.tr', 'www.bddk.org.tr'}:
-                        raise requests.exceptions.RequestException(f'Unexpected BRSA redirect: {target}')
-                    response = session.get(target, headers=headers, timeout=(20, 60), verify=verify, allow_redirects=False)
-                if response.is_redirect:
-                    raise requests.exceptions.TooManyRedirects('BRSA redirect limit exceeded')
+
+    def fetch(verify):
+        target = URL
+        for _ in range(6):
+            response = session.get(target, headers=headers, timeout=(20, 60),
+                                   verify=verify, allow_redirects=False)
+            if not response.is_redirect:
                 response.raise_for_status()
                 response.encoding = 'utf-8'
-                print(f'BRSA HTTPS verified: {response.url}; CA bundle: {label}', flush=True)
                 return response
-            except requests.exceptions.RequestException as exc:
-                errors.append(f'{url} ({label}): {exc}')
-                print(f'BRSA HTTPS attempt failed: {exc}', flush=True)
-    raise RuntimeError('All verified BRSA HTTPS attempts failed. Check the server certificate chain and trusted CA bundles.\n' + '\n'.join(errors))
+            target = urljoin(response.url, response.headers['Location'])
+            parsed = urlsplit(target)
+            if (parsed.scheme != 'https' or parsed.hostname != 'www.bddk.org.tr'
+                    or parsed.port not in (None, 443) or parsed.username or parsed.password):
+                raise requests.exceptions.RequestException(f'Unexpected BRSA redirect: {target}')
+        raise requests.exceptions.TooManyRedirects('BRSA redirect limit exceeded')
+
+    errors = []
+    for label, verify in bundles:
+        try:
+            print(f'BRSA HTTPS attempt: {URL}; CA bundle: {label}', flush=True)
+            response = fetch(verify)
+            print(f'BRSA HTTPS verified: {response.url}', flush=True)
+            return response
+        except requests.exceptions.SSLError as exc:
+            if 'CERTIFICATE_VERIFY_FAILED' not in str(exc).upper():
+                raise
+            errors.append(str(exc))
+            print(f'BRSA certificate verification failed: {exc}', flush=True)
+    if os.environ.get('BRSA_ALLOW_UNVERIFIED_TLS', '1') != '1':
+        raise RuntimeError('BRSA verified HTTPS failed; unverified fallback disabled.\n' + '\n'.join(errors))
+    print('::warning::BRSA certificate verification failed for all CA bundles. '
+          'Using unverified HTTPS for www.bddk.org.tr only; server identity is not authenticated.', flush=True)
+    response = fetch(False)
+    print(f'BRSA unverified HTTPS download completed: {response.url}', flush=True)
+    return response
 
 
 def update():
