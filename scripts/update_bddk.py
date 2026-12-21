@@ -1,6 +1,9 @@
 """Append the latest published BRSA USD bulletin to the tracked history."""
 import csv
 import re
+import ssl
+import os
+from urllib.parse import urljoin, urlsplit
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -101,6 +104,41 @@ def parse(html, old):
     return date, rows
 
 
+def download_bulletin(session):
+    """Try trusted CA bundles and official hostnames; never disable TLS verification."""
+    headers = {'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'}
+    bundles = [('Requests default', True)]
+    system_ca = ssl.get_default_verify_paths().cafile
+    for path in (os.environ.get('BRSA_CA_BUNDLE'), system_ca,
+                 '/etc/ssl/certs/ca-certificates.crt'):
+        if path and Path(path).is_file() and path not in [v for _, v in bundles]:
+            bundles.append((path, path))
+    errors = []
+    for url in (URL, 'https://bddk.org.tr/BultenGunluk'):
+        for label, verify in bundles:
+            try:
+                print(f'BRSA HTTPS attempt: {url}; CA bundle: {label}', flush=True)
+                response = session.get(url, headers=headers, timeout=(20, 60), verify=verify, allow_redirects=False)
+                for _ in range(5):
+                    if not response.is_redirect:
+                        break
+                    target = urljoin(response.url, response.headers['Location'])
+                    parsed = urlsplit(target)
+                    if parsed.scheme != 'https' or parsed.hostname not in {'bddk.org.tr', 'www.bddk.org.tr'}:
+                        raise requests.exceptions.RequestException(f'Unexpected BRSA redirect: {target}')
+                    response = session.get(target, headers=headers, timeout=(20, 60), verify=verify, allow_redirects=False)
+                if response.is_redirect:
+                    raise requests.exceptions.TooManyRedirects('BRSA redirect limit exceeded')
+                response.raise_for_status()
+                response.encoding = 'utf-8'
+                print(f'BRSA HTTPS verified: {response.url}; CA bundle: {label}', flush=True)
+                return response
+            except requests.exceptions.RequestException as exc:
+                errors.append(f'{url} ({label}): {exc}')
+                print(f'BRSA HTTPS attempt failed: {exc}', flush=True)
+    raise RuntimeError('All verified BRSA HTTPS attempts failed. Check the server certificate chain and trusted CA bundles.\n' + '\n'.join(errors))
+
+
 def update():
     with PATH.open(encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
@@ -108,9 +146,7 @@ def update():
             raise ValueError('Unexpected history columns')
         old = list(reader)
     with requests.Session() as session:
-        response = session.get(URL, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'}, timeout=(20, 60))
-        response.raise_for_status()
-        response.encoding = 'utf-8'
+        response = download_bulletin(session)
         date, rows = parse(response.text, old)
     latest = max(date_of(r['Tarih']) for r in old)
     if date <= latest:
