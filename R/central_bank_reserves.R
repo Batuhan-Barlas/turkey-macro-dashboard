@@ -41,6 +41,14 @@ reserve_weekly_codes <- c(
   Other = 'TP.BL116'
 )
 
+reserve_swap_decomp_codes <- c(
+  FX_swap_other_debt = 'TP.DOVVARNC.K40',
+  FX_swap_position = 'TP.DOVVARNC.K14',
+  Gold_swap_sell = 'TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR',
+  Gold_swap_tl = 'TP.SWAPTEKTAR.SWAPASTOKUSDTUTAR',
+  Gold_swap_buy = 'TP.SWAPTEKTAR.SWAPXALIMSTOKUSDTUTAR'
+)
+
 reserve_daily_codes <- c(
   USDTRY = 'TP.DK.USD.A.YTL',
   Foreign_GR = 'TP.AB.A02',
@@ -70,6 +78,15 @@ reserve_weekly <- merge(
   reserve_fx_daily[c('date', 'USDTRY')],
   by = 'date', all = FALSE, sort = TRUE
 )
+reserve_swap_decomp <- fetch(
+  reserve_swap_decomp_codes, '04-01-2002', 3,
+  'weekly FX and gold swap decomposition'
+)
+reserve_weekly <- merge(
+  reserve_weekly,
+  reserve_swap_decomp,
+  by = 'date', all.x = TRUE, sort = TRUE
+)
 
 # Match the Shiny pipeline's units and signs: TRY-denominated balance-sheet
 # stocks become USD billions; C1/C2 values are divided by 1,000 as in source.
@@ -91,6 +108,13 @@ for (nm in c('Liabilities', 'Bank_deposits', 'IMF_SDR', 'ForBank_OtherDep')) {
 }
 reserve_weekly$GR_Gold <- reserve_weekly$GR_Gold / 1000
 reserve_weekly$GR_FX_SDR_control <- reserve_weekly$GR_FX_SDR_control / 1000
+
+# Swap decomposition series are USD-denominated stocks. Convert million USD
+# to USD billions; the underlying reserves table calculations remain separate.
+swap_decomp_codes <- names(reserve_swap_decomp_codes)
+for (nm in swap_decomp_codes) {
+  reserve_weekly[[nm]] <- reserve_weekly[[nm]] / 1000
+}
 
 reserve_weekly$GR_FX_Dep <- reserve_weekly$GR_FX_Dep1 +
   reserve_weekly$GR_FX_Dep2 - reserve_weekly$GR_SDR
@@ -131,10 +155,14 @@ reserve_weekly$Gold_Liabilities_Decomp <- rowSums(reserve_weekly[c(
   'Liab_BD_RR_Gold', 'Liab_BD_DB_Gold132', 'Liab_BD_DB_Gold136',
   'Treasury_Gold'
 )], na.rm = FALSE)
-reserve_weekly$Net_FX_Decomp <- reserve_weekly$GR_FX -
-  reserve_weekly$FX_Liabilities_Decomp
-reserve_weekly$Net_Gold_Decomp <- reserve_weekly$GR_Gold -
-  reserve_weekly$Gold_Liabilities_Decomp
+reserve_weekly$FX_Swap_Other_Debt_Neg <- -abs(reserve_weekly$FX_swap_other_debt)
+reserve_weekly$FX_Swap_Position_Neg <- -abs(reserve_weekly$FX_swap_position)
+reserve_weekly$Gold_Swap_Foreign <- reserve_weekly$Gold_swap_sell -
+  reserve_weekly$Gold_swap_tl
+reserve_weekly$Gold_Swap_Local <- -reserve_weekly$Gold_swap_buy
+reserve_weekly$Gold_Position_Decomp <- reserve_weekly$GR_Gold -
+  reserve_weekly$Gold_Liabilities_Decomp + reserve_weekly$Gold_Swap_Foreign +
+  reserve_weekly$Gold_Swap_Local
 reserve_weekly$FX_Liabilities_Decomp_Neg <- -reserve_weekly$FX_Liabilities_Decomp
 reserve_weekly$Gold_Liabilities_Decomp_Neg <- -reserve_weekly$Gold_Liabilities_Decomp
 
@@ -205,6 +233,21 @@ reserve_weekly$Net_reserves_ex_swaps <- reserve_weekly$Net_reserves -
 reserve_weekly$Net_foreign_assets_ex_swaps <- reserve_weekly$Net_foreign_assets -
   reserve_weekly$swap_total
 
+# Match the two chart positions to the table's unchanged ex-swaps benchmark.
+# Any difference between the detailed categories and the benchmark is shown as
+# an explicit FX reconciliation component instead of being hidden in a swap leg.
+reserve_weekly$FX_Position_Before_Reconciliation <- reserve_weekly$GR_FX -
+  reserve_weekly$FX_Liabilities_Decomp + reserve_weekly$FX_Swap_Other_Debt_Neg +
+  reserve_weekly$FX_Swap_Position_Neg
+reserve_weekly$FX_Position_Reconciliation <- reserve_weekly$Net_foreign_assets_ex_swaps -
+  reserve_weekly$FX_Position_Before_Reconciliation -
+  reserve_weekly$Gold_Position_Decomp
+reserve_weekly$Net_FX_Decomp <- reserve_weekly$FX_Position_Before_Reconciliation +
+  reserve_weekly$FX_Position_Reconciliation
+reserve_weekly$Net_Gold_Decomp <- reserve_weekly$Gold_Position_Decomp
+reserve_weekly$FX_Position_Combined_Check <- reserve_weekly$Net_FX_Decomp +
+  reserve_weekly$Net_Gold_Decomp - reserve_weekly$Net_foreign_assets_ex_swaps
+
 reserve_daily <- reserve_fx_daily
 reserve_daily$Foreign_GR <- reserve_daily$Foreign_GR /
   reserve_daily$USDTRY / 1e6
@@ -274,8 +317,13 @@ reserve_series <- list(
   RES_OTHER_LIABILITIES = list(reserve_weekly, 'Other', 'Other liabilities'),
   RES_NET_FX = list(reserve_weekly, 'Net_foreign_assets', 'CBRT Net FX Position'),
   RES_FX_LIABILITIES_DECOMP = list(reserve_weekly, 'FX_Liabilities_Decomp_Neg', 'FX Liabilities (decomposition)'),
+  RES_FX_SWAP_OTHER_DEBT = list(reserve_weekly, 'FX_Swap_Other_Debt_Neg', 'FX swap: other debt accounts'),
+  RES_FX_SWAP_POSITION = list(reserve_weekly, 'FX_Swap_Position_Neg', 'FX swap position'),
+  RES_FX_POSITION_RECONCILIATION = list(reserve_weekly, 'FX_Position_Reconciliation', 'FX position reconciliation'),
   RES_NET_FX_DECOMP = list(reserve_weekly, 'Net_FX_Decomp', 'Net FX Position (decomposition)'),
   RES_GOLD_LIABILITIES_DECOMP = list(reserve_weekly, 'Gold_Liabilities_Decomp_Neg', 'Gold Liabilities (decomposition)'),
+  RES_GOLD_SWAP_FOREIGN = list(reserve_weekly, 'Gold_Swap_Foreign', 'Foreign gold / FX swap'),
+  RES_GOLD_SWAP_LOCAL = list(reserve_weekly, 'Gold_Swap_Local', 'Local gold / TL swap'),
   RES_NET_GOLD_DECOMP = list(reserve_weekly, 'Net_Gold_Decomp', 'Net Gold Position (decomposition)'),
   RES_NET = list(reserve_weekly, 'Net_reserves', 'Net Reserves'),
   RES_SWAPS_LOCAL = list(reserve_weekly, 'swap_local', 'Swaps with Local Banks'),
@@ -299,9 +347,14 @@ reserve_methods <- c(
   RES_BANK_DEPOSITS='TP.BL084, total bank deposits; detail rows show reserve requirements and other bank liabilities',
   RES_OTHER_LIABILITIES='TP.BL116 converted from TRY to USD billions',
   RES_FX_LIABILITIES_DECOMP='FX-denominated liabilities listed in the reserve decomposition, shown as a negative contribution; converted to USD billions',
-  RES_NET_FX_DECOMP='FX (HQLA) less the FX-denominated liabilities listed in the reserve decomposition; excludes swaps',
+  RES_FX_SWAP_OTHER_DEBT='TP.DOVVARNC.K40, represented as a negative FX swap contribution; USD bn',
+  RES_FX_SWAP_POSITION='TP.DOVVARNC.K14, represented as a negative FX swap contribution; USD bn',
+  RES_FX_POSITION_RECONCILIATION='Residual required to reconcile the detailed FX and gold positions to the unchanged CBRT Net FX Position (excl swaps) table series',
+  RES_NET_FX_DECOMP='FX (HQLA) less FX liabilities and FX swap positions, with a visible reconciliation to the unchanged ex-swaps benchmark',
   RES_GOLD_LIABILITIES_DECOMP='Gold-denominated liabilities listed in the reserve decomposition, shown as a negative contribution; converted to USD billions',
-  RES_NET_GOLD_DECOMP='Gold assets less the gold-denominated liabilities listed in the reserve decomposition',
+  RES_GOLD_SWAP_FOREIGN='TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR minus TP.SWAPTEKTAR.SWAPASTOKUSDTUTAR; USD bn',
+  RES_GOLD_SWAP_LOCAL='Negative TP.SWAPTEKTAR.SWAPXALIMSTOKUSDTUTAR; USD bn',
+  RES_NET_GOLD_DECOMP='Gold assets less gold liabilities plus mapped foreign and local gold swap positions',
   RES_SWAPS_FOREIGN='Historical CBRT swap workbook; latest published foreign-CB value carried forward',
   RES_SWAPS_TOTAL='Reported total from historical workbook; beyond its last date, local EVDS swap legs plus carried-forward foreign-CB swaps',
   RES_NET_EX_SWAPS='Net reserves less estimated total swaps',
@@ -337,9 +390,14 @@ reserve_source_codes <- list(
   RES_OTHER_LIABILITIES='TP.BL116, TP.DK.USD.A.YTL',
   RES_NET_FX='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL',
   RES_FX_LIABILITIES_DECOMP='TP.BL088, TP.BL129, TP.BL131, TP.BL092, TP.BL117, TP.BL097, TP.BL0821, TP.DK.USD.A.YTL',
-  RES_NET_FX_DECOMP='TP.BL003, TP.BL005, TP.BL006, TP.BL007, TP.BL035; FX-liability components; TP.DK.USD.A.YTL',
+  RES_FX_SWAP_OTHER_DEBT='TP.DOVVARNC.K40',
+  RES_FX_SWAP_POSITION='TP.DOVVARNC.K14',
+  RES_FX_POSITION_RECONCILIATION='Derived from detailed FX/gold positions and RES_NET_FX_EX_SWAPS',
+  RES_NET_FX_DECOMP='TP.BL003, TP.BL005, TP.BL006, TP.BL007, TP.BL035; FX liabilities; TP.DOVVARNC.K40, TP.DOVVARNC.K14; TP.DK.USD.A.YTL',
   RES_GOLD_LIABILITIES_DECOMP='TP.BL089, TP.BL132, TP.BL136, TP.BL0822, TP.DK.USD.A.YTL',
-  RES_NET_GOLD_DECOMP='TP.AB.C1; gold-liability components; TP.DK.USD.A.YTL',
+  RES_GOLD_SWAP_FOREIGN='TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPASTOKUSDTUTAR',
+  RES_GOLD_SWAP_LOCAL='TP.SWAPTEKTAR.SWAPXALIMSTOKUSDTUTAR',
+  RES_NET_GOLD_DECOMP='TP.AB.C1; gold-liability components; gold swap stocks; TP.DK.USD.A.YTL',
   RES_NET='TP.AB.N06, TP.DK.USD.A.YTL',
   RES_SWAPS_LOCAL='TP.SWAPTEKTAR.TOTALSTOKALIMYONLU, TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU',
   RES_SWAPS_FOREIGN='inputs/reserve_swaps.csv',
