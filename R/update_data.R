@@ -95,15 +95,16 @@ fetch <- function(codes, start, frequency, group) {
 
   for (nm in names(codes)) {
     d[[nm]] <- as.numeric(d[[nm]])
+    valid <- is.finite(d[[nm]])
 
-    if (!any(is.finite(d[[nm]]))) {
+    if (!any(valid)) {
       stop("No numeric observations: ", group, " / ", nm)
     }
 
     message(
       "  ", nm,
-      ": ", sum(is.finite(d[[nm]])),
-      " valid observations"
+      ": ", sum(valid), " valid observations | ",
+      min(d$date[valid]), " to ", max(d$date[valid])
     )
   }
 
