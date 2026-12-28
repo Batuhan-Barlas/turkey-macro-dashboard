@@ -54,6 +54,21 @@ net_gold = observations('RES_NET_GOLD_DECOMP')
 benchmark = observations('RES_NET_FX_EX_SWAPS')
 common_dates = set(net_fx) & set(net_gold) & set(benchmark)
 assert common_dates, 'No common dates for reserve position reconciliation'
+gaps = {
+    d: net_fx[d] + net_gold[d] - benchmark[d]
+    for d in common_dates
+}
+worst_date = max(gaps, key=lambda d: abs(gaps[d]))
+print(f"Largest FX + Gold gap: {gaps[worst_date]:.6f} USD bn on {worst_date}")
+
+for sid in (
+    'RES_NET_FX_DECOMP', 'RES_NET_GOLD_DECOMP', 'RES_NET_FX_EX_SWAPS',
+    'RES_FX_HQLA', 'RES_FX_LIABILITIES_DECOMP', 'RES_FX_SWAP_DECOMP',
+    'RES_GOLD', 'RES_GOLD_LIABILITIES_DECOMP', 'RES_GOLD_SWAP_DECOMP',
+    'RES_SWAPS_TOTAL'
+):
+    vals = dict(j['series']['TR_' + sid]['observaciones'])
+    print(sid, vals.get(worst_date))
 assert all(math.isclose(net_fx[d] + net_gold[d], benchmark[d], abs_tol=1e-8)
            for d in common_dates), 'FX plus gold position does not match ex-swaps benchmark'
 print('FX and gold decomposition reconciles to the unchanged ex-swaps table series.')
