@@ -143,16 +143,22 @@ reserve_weekly$Net_foreign_assets <- reserve_weekly$Foreign_GR -
   reserve_weekly$Foreign
 reserve_weekly$Liab_SDR_neg <- -reserve_weekly$Liab_SDR
 
-# Base FX and gold asset/liability components; swap positions are added below
-# after their published dates are aligned with the weekly balance-sheet dates.
+# Full FX and gold balance-sheet components from the latest user-provided
+# classification. Treasury FX/Gold inputs are used as reported (each includes
+# SDR); TP.BL116 is classified as FX Other Liabilities.
 reserve_weekly$FX_Liabilities_Decomp <- rowSums(reserve_weekly[c(
   'Liab_BD_RR_FX', 'Liab_BD_DB_FX129', 'Liab_BD_DB_FX131',
-  'Liab_fc_letter', 'Liab_FB', 'Treasury_FX'
+  'Liab_fc_letter', 'Liab_FB', 'Treasury_FX', 'Other'
 )], na.rm = FALSE)
 reserve_weekly$Gold_Liabilities_Decomp <- rowSums(reserve_weekly[c(
   'Liab_BD_RR_Gold', 'Liab_BD_DB_Gold132', 'Liab_BD_DB_Gold136',
   'Treasury_Gold'
 )], na.rm = FALSE)
+reserve_weekly$FX_Assets_Decomp <- reserve_weekly$GR_FX +
+  reserve_weekly$GR_IMF_SDR + reserve_weekly$Legal_claims +
+  reserve_weekly$Other_assets
+reserve_weekly$Gold_Assets_Decomp <- reserve_weekly$GR_Gold +
+  reserve_weekly$Non_Int_gold
 reserve_weekly$FX_Liabilities_Decomp_Neg <- -reserve_weekly$FX_Liabilities_Decomp
 reserve_weekly$Gold_Liabilities_Decomp_Neg <- -reserve_weekly$Gold_Liabilities_Decomp
 
@@ -206,18 +212,16 @@ for (nm in names(reserve_gold_swap_daily_codes)) {
     reserve_gold_swap_daily$date, reserve_gold_swap_daily[[nm]], reserve_weekly$date
   ) / 1000
 }
-# The supplied category formula is the matched monthly gold/FX swap amount.
-# Its chart direction is Gold Asset / FX Liability, so apply that side sign.
-reserve_weekly$Gold_FX_Swap_Asset <- abs(
-  pmin(reserve_weekly$Gold_FX_K41, reserve_weekly$Gold_FX_K45) +
-  pmin(reserve_weekly$Gold_FX_K42, reserve_weekly$Gold_FX_K46)
-)
+# Updated matched Gold/FX formula. This is a Gold asset and equal FX liability.
+reserve_weekly$Gold_FX_Swap_Asset <-
+  pmin(abs(reserve_weekly$Gold_FX_K41), reserve_weekly$Gold_FX_K45) +
+  pmin(abs(reserve_weekly$Gold_FX_K42), abs(reserve_weekly$Gold_FX_K46))
 reserve_weekly$FX_Swap_Decomp_Neg <- -abs(reserve_weekly$FX_swap_position) -
   reserve_weekly$Gold_FX_Swap_Asset
 reserve_weekly$Gold_Swap_Decomp <- reserve_weekly$Gold_FX_Swap_Asset +
   reserve_weekly$Gold_swap_sell - reserve_weekly$Gold_swap_tl -
   reserve_weekly$Gold_swap_buy
-reserve_weekly$Gold_Position_Decomp <- reserve_weekly$GR_Gold -
+reserve_weekly$Gold_Position_Decomp <- reserve_weekly$Gold_Assets_Decomp -
   reserve_weekly$Gold_Liabilities_Decomp + reserve_weekly$Gold_Swap_Decomp
 
 reserve_weekly$swap_foreign <- prior_values(
@@ -254,9 +258,10 @@ reserve_weekly$Net_reserves_ex_swaps <- reserve_weekly$Net_reserves -
 reserve_weekly$Net_foreign_assets_ex_swaps <- reserve_weekly$Net_foreign_assets -
   reserve_weekly$swap_total
 
-reserve_weekly$Net_FX_Decomp <- reserve_weekly$GR_FX -
-  reserve_weekly$FX_Liabilities_Decomp + reserve_weekly$FX_Swap_Decomp_Neg
+reserve_weekly$FX_Position_Decomp <- reserve_weekly$FX_Assets_Decomp +
+  reserve_weekly$FX_Liabilities_Decomp_Neg + reserve_weekly$FX_Swap_Decomp_Neg
 reserve_weekly$Net_Gold_Decomp <- reserve_weekly$Gold_Position_Decomp
+reserve_weekly$Net_FX_Decomp <- reserve_weekly$FX_Position_Decomp
 reserve_weekly$FX_Position_Combined_Check <- reserve_weekly$Net_FX_Decomp +
   reserve_weekly$Net_Gold_Decomp - reserve_weekly$Net_foreign_assets_ex_swaps
 
@@ -328,9 +333,11 @@ reserve_series <- list(
   RES_NEG_SDR = list(reserve_weekly, 'Liab_SDR_neg', '-SDR'),
   RES_OTHER_LIABILITIES = list(reserve_weekly, 'Other', 'Other liabilities'),
   RES_NET_FX = list(reserve_weekly, 'Net_foreign_assets', 'CBRT Net FX Position'),
+  RES_FX_ASSETS_DECOMP = list(reserve_weekly, 'FX_Assets_Decomp', 'FX Assets (decomposition)'),
   RES_FX_LIABILITIES_DECOMP = list(reserve_weekly, 'FX_Liabilities_Decomp_Neg', 'FX Liabilities (decomposition)'),
   RES_FX_SWAP_DECOMP = list(reserve_weekly, 'FX_Swap_Decomp_Neg', 'FX Swap Position (decomposition)'),
   RES_NET_FX_DECOMP = list(reserve_weekly, 'Net_FX_Decomp', 'Net FX Position (decomposition)'),
+  RES_GOLD_ASSETS_DECOMP = list(reserve_weekly, 'Gold_Assets_Decomp', 'Gold Assets (decomposition)'),
   RES_GOLD_LIABILITIES_DECOMP = list(reserve_weekly, 'Gold_Liabilities_Decomp_Neg', 'Gold Liabilities (decomposition)'),
   RES_GOLD_SWAP_DECOMP = list(reserve_weekly, 'Gold_Swap_Decomp', 'Gold Swap Position (decomposition)'),
   RES_NET_GOLD_DECOMP = list(reserve_weekly, 'Net_Gold_Decomp', 'Net Gold Position (decomposition)'),
@@ -356,13 +363,15 @@ reserve_methods <- c(
   RES_NET_FX='Daily/weekly foreign assets less foreign liabilities; both converted to USD billions',
   RES_BANK_DEPOSITS='TP.BL084, total bank deposits; detail rows show reserve requirements and other bank liabilities',
   RES_OTHER_LIABILITIES='TP.BL116 converted from TRY to USD billions',
-  RES_FX_LIABILITIES_DECOMP='FX-denominated liabilities listed in the reserve decomposition, shown as a negative contribution; converted to USD billions',
-  RES_FX_SWAP_DECOMP='Negative TP.DOVVARNC.K14 plus the negative FX-liability leg of the monthly gold/FX swap amount; USD bn',
-  RES_NET_FX_DECOMP='FX (HQLA) less FX liabilities and mapped FX swap positions',
+  RES_FX_ASSETS_DECOMP='FX HQLA + SDR asset + claims under legal proceedings + other assets; USD bn',
+  RES_FX_LIABILITIES_DECOMP='FX reserve requirements + domestic-bank FX items + foreign citizens/letters + foreign banks + Treasury FX deposits + TP.BL116 Other liabilities; USD bn, shown negative',
+  RES_FX_SWAP_DECOMP='Negative TP.DOVVARNC.K14 plus the negative FX-liability leg of the monthly Gold/FX formula; USD bn',
+  RES_NET_FX_DECOMP='FX assets + negative FX liabilities + FX swap position; no reconciliation plug',
+  RES_GOLD_ASSETS_DECOMP='Gold reserve assets + non-international gold estimate; USD bn',
   RES_GOLD_LIABILITIES_DECOMP='Gold-denominated liabilities listed in the reserve decomposition, shown as a negative contribution; converted to USD billions',
-  RES_GOLD_SWAP_DECOMP='Monthly Gold/FX asset: abs(min(K41,K45)+min(K42,K46)); plus daily local Gold/TL stock formula; as-of aligned to weekly dates and converted to USD bn',
-  RES_NET_GOLD_DECOMP='Gold assets less gold liabilities plus mapped foreign and local gold swap positions',
-  RES_FX_GOLD_POSITION_CHECK='Net FX Position (decomposition) plus Net Gold Position (decomposition) minus the unchanged CBRT Net FX Position (excl swaps) table series; should be zero',
+  RES_GOLD_SWAP_DECOMP='Monthly Gold/FX asset: min(abs(K41),K45)+min(abs(K42),abs(K46)); plus daily local Gold/TL stock formula; as-of aligned to weekly dates and converted to USD bn',
+  RES_NET_GOLD_DECOMP='Gold assets + negative gold liabilities + Gold swap position; no reconciliation plug',
+  RES_FX_GOLD_POSITION_CHECK='Net FX Position + Net Gold Position minus unchanged CBRT Net FX Position (excl swaps); diagnostic difference that may reflect scope and timing gaps',
   RES_SWAPS_FOREIGN='Historical CBRT swap workbook; latest published foreign-CB value carried forward',
   RES_SWAPS_TOTAL='Reported total from historical workbook; beyond its last date, local EVDS swap legs plus carried-forward foreign-CB swaps',
   RES_NET_EX_SWAPS='Net reserves less estimated total swaps',
@@ -397,13 +406,15 @@ reserve_source_codes <- list(
   RES_NEG_SDR='TP.BL099, TP.DK.USD.A.YTL',
   RES_OTHER_LIABILITIES='TP.BL116, TP.DK.USD.A.YTL',
   RES_NET_FX='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL',
-  RES_FX_LIABILITIES_DECOMP='TP.BL088, TP.BL129, TP.BL131, TP.BL092, TP.BL117, TP.BL097, TP.BL0821, TP.DK.USD.A.YTL',
+  RES_FX_ASSETS_DECOMP='TP.BL003, TP.BL005, TP.BL006, TP.BL007, TP.BL008, TP.BL035, TP.BL039, TP.AB.A02, TP.AB.N07, TP.DK.USD.A.YTL',
+  RES_FX_LIABILITIES_DECOMP='TP.BL088, TP.BL129, TP.BL131, TP.BL092, TP.BL117, TP.BL097, TP.BL0821, TP.BL116, TP.DK.USD.A.YTL',
   RES_FX_SWAP_DECOMP='TP.DOVVARNC.K14; TP.DOVVARNC.K41, TP.DOVVARNC.K45, TP.DOVVARNC.K42, TP.DOVVARNC.K46',
-  RES_NET_FX_DECOMP='TP.BL003, TP.BL005, TP.BL006, TP.BL007, TP.BL035; FX liabilities; monthly FX and gold/FX swap inputs',
+  RES_NET_FX_DECOMP='FX asset, FX liability and FX swap component series; no reconciliation plug',
+  RES_GOLD_ASSETS_DECOMP='TP.AB.C1, TP.AB.N07, official reserve components',
   RES_GOLD_LIABILITIES_DECOMP='TP.BL089, TP.BL132, TP.BL136, TP.BL0822, TP.DK.USD.A.YTL',
   RES_GOLD_SWAP_DECOMP='Monthly TP.DOVVARNC.K41, K45, K42, K46; daily TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPASTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPXALIMSTOKUSDTUTAR',
-  RES_NET_GOLD_DECOMP='TP.AB.C1; gold-liability components; monthly foreign and daily local gold swap stocks; TP.DK.USD.A.YTL',
-  RES_FX_GOLD_POSITION_CHECK='Derived position identity against RES_NET_FX_EX_SWAPS',
+  RES_NET_GOLD_DECOMP='Gold asset, Gold liability and Gold swap component series; no reconciliation plug',
+  RES_FX_GOLD_POSITION_CHECK='Derived position identity against RES_NET_FX_EX_SWAPS; not forced to zero',
   RES_NET='TP.AB.N06, TP.DK.USD.A.YTL',
   RES_SWAPS_LOCAL='TP.SWAPTEKTAR.TOTALSTOKALIMYONLU, TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU',
   RES_SWAPS_FOREIGN='inputs/reserve_swaps.csv',
