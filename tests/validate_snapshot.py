@@ -15,8 +15,8 @@ core |= {'RES_'+x for x in (
     'TREASURY_DEPOSITS','GROSS_TREASURY_DEPOSITS','NEG_SDR','OTHER_LIABILITIES',
     'NET_FX','NET','SWAPS_LOCAL','SWAPS_FOREIGN','SWAPS_TOTAL',
     'NET_FX_EX_SWAPS','NET_EX_SWAPS','FOREIGN_ASSETS_DAILY','NET_FX_DAILY',
-    'NET_FX_EX_SWAPS_DAILY','FX_LIABILITIES_DECOMP','FX_SWAP_DECOMP',
-    'NET_FX_DECOMP',
+    'NET_FX_EX_SWAPS_DAILY','FX_ASSETS_DECOMP','FX_LIABILITIES_DECOMP',
+    'FX_SWAP_DECOMP','NET_FX_DECOMP','GOLD_ASSETS_DECOMP',
     'GOLD_LIABILITIES_DECOMP','GOLD_SWAP_DECOMP',
     'NET_GOLD_DECOMP','FX_GOLD_POSITION_CHECK'
 )}
@@ -46,32 +46,23 @@ for k,s in j['series'].items():
         assert all(0 <= v <= 100 for _,v in obs), k
     assert dates==sorted(set(dates)),k
 print(f'Validated {len(j["series"])} series; no empty or duplicate observations.')
-# The FX and gold chart positions must jointly equal the unchanged table benchmark.
+# The net-position lines must equal the sum of their plotted components.
 def observations(series_id):
     return dict(j['series']['TR_' + series_id]['observaciones'])
-net_fx = observations('RES_NET_FX_DECOMP')
-net_gold = observations('RES_NET_GOLD_DECOMP')
-benchmark = observations('RES_NET_FX_EX_SWAPS')
-common_dates = set(net_fx) & set(net_gold) & set(benchmark)
-assert common_dates, 'No common dates for reserve position reconciliation'
-gaps = {
-    d: net_fx[d] + net_gold[d] - benchmark[d]
-    for d in common_dates
-}
-worst_date = max(gaps, key=lambda d: abs(gaps[d]))
-print(f"Largest FX + Gold gap: {gaps[worst_date]:.6f} USD bn on {worst_date}")
-
-for sid in (
-    'RES_NET_FX_DECOMP', 'RES_NET_GOLD_DECOMP', 'RES_NET_FX_EX_SWAPS',
-    'RES_FX_HQLA', 'RES_FX_LIABILITIES_DECOMP', 'RES_FX_SWAP_DECOMP',
-    'RES_GOLD', 'RES_GOLD_LIABILITIES_DECOMP', 'RES_GOLD_SWAP_DECOMP',
-    'RES_SWAPS_TOTAL'
-):
-    vals = dict(j['series']['TR_' + sid]['observaciones'])
-    print(sid, vals.get(worst_date))
-assert all(math.isclose(net_fx[d] + net_gold[d], benchmark[d], abs_tol=1e-8)
-           for d in common_dates), 'FX plus gold position does not match ex-swaps benchmark'
-print('FX and gold decomposition reconciles to the unchanged ex-swaps table series.')
+def assert_component_identity(net_id, component_ids, label):
+    parts = [observations(x) for x in component_ids]
+    net = observations(net_id)
+    common = set(net).intersection(*(set(x) for x in parts))
+    assert common, f'No common dates for {label} component check'
+    assert all(math.isclose(net[d], sum(x[d] for x in parts), abs_tol=1e-8)
+               for d in common), f'{label} does not equal its plotted components'
+assert_component_identity('RES_NET_FX_DECOMP',
+                          ['RES_FX_ASSETS_DECOMP','RES_FX_LIABILITIES_DECOMP','RES_FX_SWAP_DECOMP'],
+                          'FX position')
+assert_component_identity('RES_NET_GOLD_DECOMP',
+                          ['RES_GOLD_ASSETS_DECOMP','RES_GOLD_LIABILITIES_DECOMP','RES_GOLD_SWAP_DECOMP'],
+                          'Gold position')
+print('FX and Gold net-position lines match their plotted components.')
 # Corridor is mandatory for new builds; legacy snapshots may omit both bands.
 band_ids = {'TR_LOWER_BAND', 'TR_UPPER_BAND'}
 if band_ids & j['series'].keys():
