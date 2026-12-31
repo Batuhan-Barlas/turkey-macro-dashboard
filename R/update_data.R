@@ -223,12 +223,12 @@ for(nm in names(bop)) {
   add(nm,b$date,x/1e3,nm,'BALANCE_OF_PAYMENTS','Mensual','USD bn',paste('CBRT EVDS',bop[[nm]]),'Shiny sign convention; assumed USD million divided by 1000')
   add(paste0(nm,'_12M'),b$date,roll(x,12,sum)/1e3,paste(nm,'12-month sum'),'BALANCE_OF_PAYMENTS','Mensual','USD bn',paste('CBRT EVDS',bop[[nm]]),'Trailing sum of 12 complete months; Shiny signs; divide by 1000')
 }
-trade <- c(TRADE_EXPORT='TP.IHRACATBEC.9999',TRADE_IMPORT='TP.ITHALATBEC.9999')
+trade <- c(TRADE_EXPORT='TP.IHRISICREV4.TT',TRADE_IMPORT='TP.ITHISICREV4.TT')
 t <- fetch(trade,'01-01-2013',5,'external trade')
 t$TRADE_BALANCE <- t$TRADE_EXPORT-t$TRADE_IMPORT
 for(nm in c(names(trade),'TRADE_BALANCE')) {
   x <- t[[nm]]; src <- paste('CBRT EVDS',if(nm %in% names(trade)) trade[[nm]] else paste(trade,collapse=' minus '))
-  add(nm,t$date,x/1e6,nm,'EXTERNAL_TRADE','Mensual','USD bn',src,'Shiny scaling: assumed USD thousand divided by 1e6; balance exports minus imports')
+  add(nm,t$date,x/1e6,nm,'EXTERNAL_TRADE','Mensual','USD bn',src,'USD thousand divided by 1e6; balance exports minus imports')
   add(paste0(nm,'_12M'),t$date,roll(x,12,sum)/1e6,paste(nm,'12-month sum'),'EXTERNAL_TRADE','Mensual','USD bn',src,'Trailing 12-month sum; divide by 1e6')
 }
 source('R/central_bank_reserves.R', encoding='UTF-8')
