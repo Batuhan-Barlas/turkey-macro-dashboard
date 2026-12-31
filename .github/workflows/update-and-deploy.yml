@@ -67,6 +67,7 @@ jobs:
             any::readxl
             any::openxlsx
             any::rvest
+            any::readr
           cache: true
 
       - name: Verify R dependencies
@@ -74,7 +75,7 @@ jobs:
           Rscript -e '
             pkgs <- c("CBRT", "jsonlite", "zoo", "R6",
                       "httr", "dplyr", "tidyr", "purrr", "stringr",
-                      "xml2", "readsdmx", "readxl", "openxlsx", "rvest")
+                      "xml2", "readsdmx", "readxl", "openxlsx", "rvest", "readr")
             missing <- pkgs[!vapply(
               pkgs, requireNamespace,
               logical(1), quietly = TRUE
@@ -95,6 +96,15 @@ jobs:
             )
           '
 
+      - name: Test weekly URDL parser and accumulation
+        run: Rscript tests/test_reserve_urdl.R
+
+      - name: Update weekly TCMB URDL history
+        run: |
+          if ! Rscript R/update_tcmb_reserves.R; then
+            echo "::warning::TCMB URDL update failed; using stored history."
+          fi
+
       - name: Update EVDS and TurkStat data
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
@@ -103,6 +113,19 @@ jobs:
 
       - name: Validate snapshot
         run: python3 tests/validate_snapshot.py site/drive_ingestion/snapshots/turkey.json
+
+      - name: Validate reserve histories
+        run: python3 tests/validate_reserve_histories.py
+
+      - name: Persist reserve histories
+        run: |
+          if ! git diff --quiet -- inputs/weekly_reserves.csv inputs/reserve_swaps.csv; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add inputs/weekly_reserves.csv inputs/reserve_swaps.csv
+            git commit -m "Update TCMB weekly reserves and swap histories"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - uses: actions/configure-pages@v5
 
