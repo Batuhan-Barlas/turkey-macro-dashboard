@@ -1,334 +1,445 @@
 date,series_id,label,value,unit,source_file,publication_date
-2026-12-04,I.A,I.A. Resmi rezerv varlıkları,140249,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),46896,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.1.a,I.A.1.a Menkul kıymetler,1183,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,45713,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",32220,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13491,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.2,I.A.2 IMF Rezerv pozisyonu,151,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.3,I.A.3 SDR'lar,7406,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),85796,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.538635266127603,million_troy_oz,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38421,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a,II.1.a Çıkışlar (-),-38421,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.1,II.1.a.1 Anapara,-30193,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-3953,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-5295,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-20945,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.2,II.1.a.2 Faiz,-8228,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-152,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1823,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-6253,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.i,II.1.a.i Bir aya kadar,-4105,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.ii,II.1.a.ii İki-üç ay arası,-7118,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-27198,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-34571,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.a,II.2.a Açık pozisyonlar ( - ),-34571,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.a.i,II.2.a.i Bir aya kadar,-18262,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16309,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3,II.3. Diğer,1572,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.f,II.3.f Diğer alacak hesapları (+),8666,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.f.i,II.3.f.i Bir aya kadar,1496,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.f.ii,II.3.f.ii İki-üç ay arası,7170,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-66269,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-3048,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.1.a.i,III.1.a.i Bir aya kadar,-318,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.1.a.ii,III.1.a.ii İki-üç ay arası,-217,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2513,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63221,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-7842,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-7842,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),140249,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,128500,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-04,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11749,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A,I.A. Resmi rezerv varlıkları,144301,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),49131,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.1.a,I.A.1.a Menkul kıymetler,1152,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,47979,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",34634,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13343,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.2,I.A.2 IMF Rezerv pozisyonu,151,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.3,I.A.3 SDR'lar,7414,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),87605,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.538635266127603,million_troy_oz,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38463,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a,II.1.a Çıkışlar (-),-38463,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.1,II.1.a.1 Anapara,-30271,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-4018,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-8310,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-17943,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.2,II.1.a.2 Faiz,-8192,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-317,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1728,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-6147,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.i,II.1.a.i Bir aya kadar,-4335,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.ii,II.1.a.ii İki-üç ay arası,-10038,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-24090,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-34806,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.a,II.2.a Açık pozisyonlar ( - ),-34806,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.a.i,II.2.a.i Bir aya kadar,-18498,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16308,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3,II.3. Diğer,2720,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.f,II.3.f Diğer alacak hesapları (+),9814,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.f.i,II.3.f.i Bir aya kadar,2492,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.f.ii,II.3.f.ii İki-üç ay arası,7322,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-66865,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-3052,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.1.a.i,III.1.a.i Bir aya kadar,-311,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.1.a.ii,III.1.a.ii İki-üç ay arası,-291,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2450,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63813,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-9145,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-9145,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),144301,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,132506,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-11,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11795,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A,I.A. Resmi rezerv varlıkları,143260,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),49569,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.1.a,I.A.1.a Menkul kıymetler,1130,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,48439,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",34761,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13676,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.2,I.A.2 IMF Rezerv pozisyonu,150,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.3,I.A.3 SDR'lar,7359,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),86182,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.630214381018213,million_troy_oz,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38337,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a,II.1.a Çıkışlar (-),-38337,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.1,II.1.a.1 Anapara,-30148,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-3980,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-8156,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-18012,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.2,II.1.a.2 Faiz,-8189,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-292,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1841,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-6056,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.i,II.1.a.i Bir aya kadar,-4272,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.ii,II.1.a.ii İki-üç ay arası,-9997,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-24068,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-34125,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.a,II.2.a Açık pozisyonlar ( - ),-34125,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.a.i,II.2.a.i Bir aya kadar,-17706,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16419,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3,II.3. Diğer,3729,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.f,II.3.f Diğer alacak hesapları (+),10823,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.f.i,II.3.f.i Bir aya kadar,3648,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.f.ii,II.3.f.ii İki-üç ay arası,7175,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-65971,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-2873,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.1.a.i,III.1.a.i Bir aya kadar,-124,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.1.a.ii,III.1.a.ii İki-üç ay arası,-301,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2448,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63098,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-9493,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-9493,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),143260,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,131475,million_usd,URDL_20261218.xlsx,2026-12-18
-2026-12-18,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11785,million_usd,URDL_20261218.xlsx,2026-12-18
+2026-12-04,I.A,I.A. Resmi rezerv varlıkları,140249,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),46896,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.1.a,I.A.1.a Menkul kıymetler,1183,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,45713,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",32220,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13491,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.2,I.A.2 IMF Rezerv pozisyonu,151,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.3,I.A.3 SDR'lar,7406,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),85796,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.538635266127603,million_troy_oz,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38421,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a,II.1.a Çıkışlar (-),-38421,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.1,II.1.a.1 Anapara,-30193,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-3953,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-5295,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-20945,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.2,II.1.a.2 Faiz,-8228,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-152,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1823,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-6253,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.i,II.1.a.i Bir aya kadar,-4105,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.ii,II.1.a.ii İki-üç ay arası,-7118,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-27198,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-34571,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.a,II.2.a Açık pozisyonlar ( - ),-34571,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.a.i,II.2.a.i Bir aya kadar,-18262,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16309,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3,II.3. Diğer,1572,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.f,II.3.f Diğer alacak hesapları (+),8666,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.f.i,II.3.f.i Bir aya kadar,1496,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.f.ii,II.3.f.ii İki-üç ay arası,7170,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-66269,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-3048,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.1.a.i,III.1.a.i Bir aya kadar,-318,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.1.a.ii,III.1.a.ii İki-üç ay arası,-217,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2513,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63221,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-7842,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-7842,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),140249,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,128500,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-04,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11749,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A,I.A. Resmi rezerv varlıkları,144301,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),49131,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.1.a,I.A.1.a Menkul kıymetler,1152,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,47979,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",34634,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13343,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.2,I.A.2 IMF Rezerv pozisyonu,151,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.3,I.A.3 SDR'lar,7414,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),87605,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.538635266127603,million_troy_oz,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38463,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a,II.1.a Çıkışlar (-),-38463,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.1,II.1.a.1 Anapara,-30271,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-4018,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-8310,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-17943,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.2,II.1.a.2 Faiz,-8192,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-317,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1728,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-6147,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.i,II.1.a.i Bir aya kadar,-4335,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.ii,II.1.a.ii İki-üç ay arası,-10038,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-24090,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-34806,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.a,II.2.a Açık pozisyonlar ( - ),-34806,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.a.i,II.2.a.i Bir aya kadar,-18498,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16308,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3,II.3. Diğer,2720,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.f,II.3.f Diğer alacak hesapları (+),9814,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.f.i,II.3.f.i Bir aya kadar,2492,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.f.ii,II.3.f.ii İki-üç ay arası,7322,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-66865,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-3052,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.1.a.i,III.1.a.i Bir aya kadar,-311,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.1.a.ii,III.1.a.ii İki-üç ay arası,-291,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2450,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63813,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-9145,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-9145,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),144301,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,132506,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-11,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11795,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A,I.A. Resmi rezerv varlıkları,143260,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),49569,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.1.a,I.A.1.a Menkul kıymetler,1130,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,48439,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",34761,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13676,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.2,I.A.2 IMF Rezerv pozisyonu,150,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.3,I.A.3 SDR'lar,7359,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),86182,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.630214381018213,million_troy_oz,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38337,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a,II.1.a Çıkışlar (-),-38337,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.1,II.1.a.1 Anapara,-30148,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-3980,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-8156,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-18012,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.2,II.1.a.2 Faiz,-8189,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-292,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1841,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-6056,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.i,II.1.a.i Bir aya kadar,-4272,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.ii,II.1.a.ii İki-üç ay arası,-9997,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-24068,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-33979,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.a,II.2.a Açık pozisyonlar ( - ),-33979,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.a.i,II.2.a.i Bir aya kadar,-17706,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16273,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3,II.3. Diğer,3729,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.f,II.3.f Diğer alacak hesapları (+),10823,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.f.i,II.3.f.i Bir aya kadar,3648,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.f.ii,II.3.f.ii İki-üç ay arası,7175,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-65971,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-2873,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.1.a.i,III.1.a.i Bir aya kadar,-124,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.1.a.ii,III.1.a.ii İki-üç ay arası,-301,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2448,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63098,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-9493,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-9493,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),143260,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,131475,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-18,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11785,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A,I.A. Resmi rezerv varlıkları,146442,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.1,I.A.1 Döviz varlıkları (Merkez Bankasınca alım satım konusu yapılan dövizler),52873,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.1.a,I.A.1.a Menkul kıymetler,1132,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.1.b,I.A.1.b Toplam nakit ve mevduatlar:,51741,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.1.b.i,"I.A.1.b.i Diğer merkez bankaları, BIS ve IMF",38258,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.1.b.ii,I.A.1.b.ii Merkezi Türkiye'de olan bankalar,2,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.1.b.iii,I.A.1.b.iii Merkezi Türkiye'nin dışında olan bankalar,13481,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.2,I.A.2 IMF Rezerv pozisyonu,150,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.3,I.A.3 SDR'lar,7361,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.4,I.A.4 Altın (altın mevduatlarını ve eğer uygunsa altın swaplarını içeren),86058,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.4.i,I.A.4.i (Saf) milyon troy ons,23.61963869017956,million_troy_oz,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.5,I.A.5 Diğer rezerv varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.5.i,I.A.5.i Mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.5.ii,I.A.5.ii Banka-dışı yerleşik olmayanlara açılan krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.A.5.iii,I.A.5.iii Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B,I.B. Diğer döviz varlıkları,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B.i,I.B.i Resmi rezerv varlıklarına dahil edilmeyen menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B.ii,I.B.ii Resmi rezerv varlıklarına dahil edilmeyen mevduatlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B.iii,I.B.iii Resmi rezerv varlıklarına dahil edilmeyen krediler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B.iv,I.B.iv Resmi rezerv varlıklarına dahil edilmeyen mali türevler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B.v,I.B.v Resmi rezerv varlıklarına dahil edilmeyen altın,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,I.B.vi,I.B.vi Diğer,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1,"II.1. Döviz kredileri, menkul kıymetler ve mevduatlar",-38342,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a,II.1.a Çıkışlar (-),-38342,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.1,II.1.a.1 Anapara,-30152,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.1.i,II.1.a.1.i Bir aya kadar,-4113,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.1.ii,II.1.a.1.ii İki-üç ay arası,-8015,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.1.iii,II.1.a.1.iii Dört ay-bir yıl arası,-18024,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.2,II.1.a.2 Faiz,-8190,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.2.i,II.1.a.2.i Bir aya kadar,-1129,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.2.ii,II.1.a.2.ii İki-üç ay arası,-1294,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.2.iii,II.1.a.2.iii Dört ay-bir yıl arası,-5767,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.i,II.1.a.i Bir aya kadar,-5242,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.ii,II.1.a.ii İki-üç ay arası,-9309,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.1.a.iii,II.1.a.iii Dört ay-bir yıl arası,-23791,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2,II.2. Yurt içi para karşılığında döviz forward ve future'ların toplam kısa ve fazla pozisyon büyüklükleri (para swaplarının gelecekteki bacağını da kapsar),-32202,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.a,II.2.a Açık pozisyonlar ( - ),-32202,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.a.i,II.2.a.i Bir aya kadar,-15894,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.a.ii,II.2.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.a.iii,II.2.a.iii Dört ay-bir yıl arası,-16308,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.b,II.2.b Fazla pozisyonlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.b.i,II.2.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.b.ii,II.2.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.2.b.iii,II.2.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3,II.3. Diğer,3507,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.a,II.3.a Repo bağlantılı çıkışlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.a.i,II.3.a.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.a.ii,II.3.a.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.a.iii,II.3.a.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.b,II.3.b Ters repo bağlantılı girişler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.b.i,II.3.b.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.b.ii,II.3.b.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.b.iii,II.3.b.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.c,II.3.c Ticari krediler (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.c.i,II.3.c.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.c.ii,II.3.c.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.c.iii,II.3.c.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.d,II.3.d Ticari krediler (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.d.i,II.3.d.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.d.ii,II.3.d.ii İki-üç ay arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.d.iii,II.3.d.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.e,II.3.e Diğer borç hesapları (-),-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.e.i,II.3.e.i Bir aya kadar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.e.ii,II.3.e.ii İki-üç ay arası,-7094,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.e.iii,II.3.e.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.f,II.3.f Diğer alacak hesapları (+),10601,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.f.i,II.3.f.i Bir aya kadar,3433,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.f.ii,II.3.f.ii İki-üç ay arası,7168,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,II.3.f.iii,II.3.f.iii Dört ay-bir yıl arası,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.1,III.1 Şarta bağlı döviz yükümlülükleri,-66012,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.1.a,III.1.a Bir yıl içinde ödenecek borçlar üzerindeki garantiler,-2949,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.1.a.i,III.1.a.i Bir aya kadar,-129,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.1.a.ii,III.1.a.ii İki-üç ay arası,-270,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.1.a.iii,III.1.a.iii Dört ay-bir yıl arası,-2550,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.1.b,III.1.b Diğer şarta bağlı yükümlülükler,-63063,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.2,III.2 İçinde opsiyon hakkı ile ihraç edilen döviz menkul kıymetleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3,III.3 Şartsız olarak sağlanan kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.a,"III.3.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.a.i,III.3.a.i Diğer ulusal para otoriteleri (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.a.ii,III.3.a.ii BIS (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.a.iii,III.3.a. iii IMF (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.a.iv,III.3.a.iv Diğer uluslararası kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.b,III.3.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.3.c,III.3.c Merkezi Türkiye dışında bulunan bankalar ve diğer mali kuruluşlar (+),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4,III.4 Şartsız olarak verilen kullanılmamış kredi imkanları:,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.a,"III.4.a Diğer ulusal para otoriteleri, BIS, IMF ve diğer uluslararası kuruluşlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.a.i,III.4.a.i Diğer ulusal para otoriteleri (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.a.ii,III.4.a.ii BIS (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.a.iii,III.4.a.iii IMF (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.a.iv,III.4.a.iv Diğer uluslararası kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.b,III.4.b Merkezi Türkiye'de bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.4.c,III.4.c Merkezi Türkiye'nin dışında bulunan bankalar ve diğer mali kuruluşlar (-),0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5,III.5 Yurt içi para karşılığında döviz opsiyonlarındaki toplam açık ve fazla pozisyon büyüklükleri,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5.a,III.5.a Açık pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5.a.i,III.5.a.i Satın alınan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5.a.ii,III.5.a.ii Satılan call opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5.b,III.5.b Fazla pozisyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5.b.i,III.5.b.i Satın alınan cal opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,III.5.b.ii,III.5.b.ii Satılan put opsiyonlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.a,IV.1.a Dövize endeksli kısa vadeli iç borçlanmalar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.b,IV.1.b Döviz cinsinden belirtilen ve diğer araçlarla (örneğin ulusal para) ödenen mali araçlar,-9639,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.b.1.i,"IV.1.b.1.i Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / açık pozisyonlar",-9639,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.b.1.ii,"IV.1.b.1.ii Türevler (forwardlar, futurelar ve opsiyon sözleşmeleri) / fazla pozisyonlar",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.b.2,IV.1.b.2 Diğer araçlar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.c,IV.1.c Rehinli varlıklar,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.d,IV.1.d Ödünç verilen veya repoya tabi menkul kıymetler,0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.e,"IV.1.e Mali türev varlıkları (net, piyasa fiyatı)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.1.f,"IV.1.f Vadeye kalan süresi 1 yıldan uzun türevler (forward, future ve opsiyon kontratları)",0,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.2.a,IV.2.a Rezervlerin döviz kompozisyonu (para grupları ile),146442,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.2.a.1,IV.2.a.1 SDR sepetindeki paralar,134652,million_usd,URDL_20261225.xlsx,2026-12-25
+2026-12-25,IV.2.a.2,IV.2.a.2 SDR sepetinde olmayan paralar,11790,million_usd,URDL_20261225.xlsx,2026-12-25
