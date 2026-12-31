@@ -184,6 +184,11 @@ if (anyNA(swap_history$time) || anyDuplicated(swap_history$time)) {
 
 reserve_local_swaps$Local_right <- reserve_local_swaps$Local_right / 1000
 reserve_local_swaps$Local_wrong <- reserve_local_swaps$Local_wrong / 1000
+source('R/reserve_urdl_integration.R', encoding = 'UTF-8')
+urdl_history <- read_urdl_history()
+swap_history <- refresh_swap_history(swap_history, urdl_history, reserve_local_swaps)
+persist_swap_history(swap_history)
+
 prior_values <- function(source_date, source_value, target_date, max_age = Inf) {
   valid_source <- !is.na(source_date) & is.finite(source_value)
   source_date <- source_date[valid_source]
@@ -206,6 +211,14 @@ for (nm in names(reserve_swap_monthly_codes)) {
   reserve_weekly[[nm]] <- prior_values(
     reserve_swap_monthly$date, reserve_swap_monthly[[nm]], reserve_weekly$date
   ) / 1000
+}
+# Override monthly fallback only for exact weekly URDL dates.
+urdl_map <- c(FX_swap_position = 'II.2', Gold_FX_K41 = 'II.3.e.i',
+  Gold_FX_K42 = 'II.3.e.ii', Gold_FX_K45 = 'II.3.f.i', Gold_FX_K46 = 'II.3.f.ii')
+for (nm in names(urdl_map)) {
+  weekly_value <- urdl_values(urdl_history, urdl_map[[nm]], reserve_weekly$date)
+  available <- is.finite(weekly_value)
+  reserve_weekly[[nm]][available] <- weekly_value[available]
 }
 for (nm in names(reserve_gold_swap_daily_codes)) {
   reserve_weekly[[nm]] <- prior_values(
@@ -253,6 +266,15 @@ reserve_weekly$swap_total <- ifelse(
   reserve_weekly$local_right - ifelse(is.na(reserve_weekly$local_wrong), 0, reserve_weekly$local_wrong) +
     ifelse(is.na(reserve_weekly$swap_foreign), 0, reserve_weekly$swap_foreign)
 )
+# Use published total even if the domestic legs have not arrived yet.
+urdl_total <- -(urdl_values(urdl_history, 'II.2', reserve_weekly$date) +
+  urdl_values(urdl_history, 'II.3', reserve_weekly$date))
+published <- is.finite(urdl_total)
+reserve_weekly$swap_total[published] <- urdl_total[published]
+# Do not display an estimated split as a published split on unmatched weeks.
+unmatched <- published & !reserve_weekly$date %in% swap_history$time
+reserve_weekly$swap_foreign[unmatched] <- NA_real_
+reserve_weekly$swap_local[unmatched] <- NA_real_
 reserve_weekly$Net_reserves_ex_swaps <- reserve_weekly$Net_reserves -
   reserve_weekly$swap_total
 reserve_weekly$Net_foreign_assets_ex_swaps <- reserve_weekly$Net_foreign_assets -
@@ -365,15 +387,15 @@ reserve_methods <- c(
   RES_OTHER_LIABILITIES='TP.BL116 converted from TRY to USD billions',
   RES_FX_ASSETS_DECOMP='FX HQLA + SDR asset + claims under legal proceedings + other assets; USD bn',
   RES_FX_LIABILITIES_DECOMP='FX reserve requirements + domestic-bank FX items + foreign citizens/letters + foreign banks + Treasury FX deposits + TP.BL116 Other liabilities; USD bn, shown negative',
-  RES_FX_SWAP_DECOMP='Negative TP.DOVVARNC.K14 plus the negative FX-liability leg of the monthly Gold/FX formula; USD bn',
+  RES_FX_SWAP_DECOMP='Negative absolute K14 plus the negative FX-liability leg of the Gold/FX formula; weekly URDL preferred, monthly EVDS fallback; USD bn',
   RES_NET_FX_DECOMP='FX assets + negative FX liabilities + FX swap position; no reconciliation plug',
   RES_GOLD_ASSETS_DECOMP='Gold reserve assets + non-international gold estimate; USD bn',
   RES_GOLD_LIABILITIES_DECOMP='Gold-denominated liabilities listed in the reserve decomposition, shown as a negative contribution; converted to USD billions',
-  RES_GOLD_SWAP_DECOMP='Monthly Gold/FX asset: min(abs(K41),K45)+min(abs(K42),abs(K46)); plus daily local Gold/TL stock formula; as-of aligned to weekly dates and converted to USD bn',
+  RES_GOLD_SWAP_DECOMP='Weekly URDL or monthly EVDS Gold/FX asset: min(abs(K41),K45)+min(abs(K42),abs(K46)); plus daily local Gold/TL stock formula; as-of aligned to weekly dates and converted to USD bn',
   RES_NET_GOLD_DECOMP='Gold assets + negative gold liabilities + Gold swap position; no reconciliation plug',
   RES_FX_GOLD_POSITION_CHECK='Net FX Position + Net Gold Position minus unchanged CBRT Net FX Position (excl swaps); diagnostic difference that may reflect scope and timing gaps',
-  RES_SWAPS_FOREIGN='Historical CBRT swap workbook; latest published foreign-CB value carried forward',
-  RES_SWAPS_TOTAL='Reported total from historical workbook; beyond its last date, local EVDS swap legs plus carried-forward foreign-CB swaps',
+  RES_SWAPS_FOREIGN='Historical workbook and weekly URDL total minus matched domestic EVDS net swaps; latest foreign-CB value carried forward',
+  RES_SWAPS_TOTAL='Weekly URDL -(II.2 + II.3)/1000 or historical workbook; otherwise local EVDS net swaps plus carried-forward foreign-CB swaps',
   RES_NET_EX_SWAPS='Net reserves less estimated total swaps',
   RES_NET_FX_EX_SWAPS='Net FX position less estimated total swaps',
   RES_NET_FX_EX_SWAPS_DAILY='Daily net FX position less domestic EVDS swap legs and carried-forward foreign-CB swaps',
@@ -408,11 +430,11 @@ reserve_source_codes <- list(
   RES_NET_FX='TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL',
   RES_FX_ASSETS_DECOMP='TP.BL003, TP.BL005, TP.BL006, TP.BL007, TP.BL008, TP.BL035, TP.BL039, TP.AB.A02, TP.AB.N07, TP.DK.USD.A.YTL',
   RES_FX_LIABILITIES_DECOMP='TP.BL088, TP.BL129, TP.BL131, TP.BL092, TP.BL117, TP.BL097, TP.BL0821, TP.BL116, TP.DK.USD.A.YTL',
-  RES_FX_SWAP_DECOMP='TP.DOVVARNC.K14; TP.DOVVARNC.K41, TP.DOVVARNC.K45, TP.DOVVARNC.K42, TP.DOVVARNC.K46',
+  RES_FX_SWAP_DECOMP='Weekly URDL II.2, II.3.e.i/e.ii/f.i/f.ii; monthly TP.DOVVARNC.K14; TP.DOVVARNC.K41, TP.DOVVARNC.K45, TP.DOVVARNC.K42, TP.DOVVARNC.K46',
   RES_NET_FX_DECOMP='FX asset, FX liability and FX swap component series; no reconciliation plug',
   RES_GOLD_ASSETS_DECOMP='TP.AB.C1, TP.AB.N07, official reserve components',
   RES_GOLD_LIABILITIES_DECOMP='TP.BL089, TP.BL132, TP.BL136, TP.BL0822, TP.DK.USD.A.YTL',
-  RES_GOLD_SWAP_DECOMP='Monthly TP.DOVVARNC.K41, K45, K42, K46; daily TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPASTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPXALIMSTOKUSDTUTAR',
+  RES_GOLD_SWAP_DECOMP='Weekly URDL II.3.e.i/e.ii/f.i/f.ii; monthly TP.DOVVARNC.K41, K45, K42, K46; daily TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPASTOKUSDTUTAR, TP.SWAPTEKTAR.SWAPXALIMSTOKUSDTUTAR',
   RES_NET_GOLD_DECOMP='Gold asset, Gold liability and Gold swap component series; no reconciliation plug',
   RES_FX_GOLD_POSITION_CHECK='Derived position identity against RES_NET_FX_EX_SWAPS; not forced to zero',
   RES_NET='TP.AB.N06, TP.DK.USD.A.YTL',
@@ -442,7 +464,7 @@ for (id in names(reserve_series)) {
   source <- if (id == 'RES_NON_INT_GOLD') {
     paste('CBRT EVDS', codes, 'residual estimate')
   } else if (id == 'RES_SWAPS_FOREIGN') {
-    'CBRT weekly swap publications; inputs/reserve_swaps.csv'
+    'CBRT weekly URDL and EVDS domestic swap legs; inputs/reserve_swaps.csv'
   } else if (grepl('SWAPS', id) || grepl('EX_SWAPS', id)) {
     paste('CBRT EVDS', codes, 'historical swaps: inputs/reserve_swaps.csv')
   } else {
